@@ -20,12 +20,15 @@
 </div></section>
 <section class="showcase" id="outputs" aria-labelledby="output-title">
 <h2 id="output-title">交付成果</h2>
-<p class="sample-intro">同一项比较可以从两个角度审阅：看图了解各等级的分布，查表核对对应的人数和分母。</p>
+<p class="sample-intro">先看胃病理各分项的评分分布，再看肠损伤达到不同等级的组间差异。点开图片可查看大图。</p>
 <p class="demo-note"><strong>虚构数据演示</strong>　以下两组各设 20 条记录，所有数字仅用于展示交付格式。</p>
 <div class="exhibits">
-<figure class="exhibit"><figcaption>损伤等级的组内分布</figcaption>
-<img src="distribution.png" alt="两组虚构数据的分组条形图，各等级比例的完整数值见旁边的人数与比例表。">
-</figure>
+<figure class="exhibit wide"><figcaption>胃病理分项评分分布</figcaption>
+<p>横向读一行，可以看到同一分项在 0 至 3 分之间的分布。两组共用色阶，颜色越深表示组内占比越高。</p>
+<a href="gastric-grid.png" aria-label="打开胃病理评分热图大图"><img src="gastric-grid.png" width="1566" height="693" alt="两组五项病理评分的热图。虚构示例中，A 组慢性炎症评分为 0、1、2、3 的比例依次为 25%、40%、25%、10%。"></a></figure>
+<figure class="exhibit wide"><figcaption>肠损伤等级与组间比例差</figcaption>
+<p>左图的实心圆与空心菱形标出两组达到各等级的人数与比例；右图横线为比例差的 95% 置信区间，竖虚线为零差值。下表列出计算这些比例所用的分级人数。</p>
+<a href="distribution.png" aria-label="打开肠损伤分级对比大图"><img src="distribution.png" width="1566" height="666" alt="虚构示例中，达到中度及以上者，A 组为 5/20，B 组为 8/20，比例相差负 15 个百分点。"></a></figure>
 <div class="exhibit"><table><caption>损伤等级人数与组内比例</caption>
 <thead><tr><th scope="col">等级</th><th scope="col">示例 A 组</th><th scope="col">示例 B 组</th></tr></thead>
 <tbody><tr><th scope="row">无损伤</th><td>8（40%）</td><td>4（20%）</td></tr>

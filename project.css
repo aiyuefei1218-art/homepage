@@ -22,3 +22,7 @@
 .exhibit thead,.exhibit tfoot{background:#f0f4ee}
 .table-note{margin-top:12px;font-size:.9rem}
 @media(max-width:820px){.exhibits{grid-template-columns:1fr}}
+
+.showcase .exhibits{display:grid;grid-template-columns:1fr;max-width:960px;margin-inline:auto}
+.exhibit p:not(.table-note){line-height:1.7;color:#43564e;margin:0 0 14px}
+.exhibit a{display:block;cursor:zoom-in}
