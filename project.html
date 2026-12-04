@@ -20,8 +20,8 @@
 </div></section>
 <section class="showcase" id="outputs" aria-labelledby="output-title">
 <h2 id="output-title">交付成果</h2>
-<p class="sample-intro">先看胃病理各分项的评分分布，再看肠损伤达到不同等级的组间差异。点开图片可查看大图。</p>
-<p class="demo-note"><strong>虚构数据演示</strong>　以下两组各设 20 条记录，所有数字仅用于展示交付格式。</p>
+<p class="sample-intro">先看胃病理各分项的评分分布，再看肠损伤的组间差异，以及肠损伤分级与肾功能指标 eGFR 的关系。点开图片可查看大图。</p>
+<p class="demo-note"><strong>虚构数据演示</strong>　前两张图与分级表均为每组 20 条的示例；eGFR 关系图另用 50 条独立生成的虚构记录。</p>
 <div class="exhibits">
 <figure class="exhibit wide"><figcaption>胃病理分项评分分布</figcaption>
 <p>横向读一行，可以看到同一分项在 0 至 3 分之间的分布。两组共用色阶，颜色越深表示组内占比越高。</p>
@@ -37,6 +37,10 @@
 <tr><th scope="row">重度</th><td>1（5%）</td><td>2（10%）</td></tr>
 </tbody><tfoot><tr><th scope="row">合计</th><td>20（100%）</td><td>20（100%）</td></tr></tfoot></table>
 <p class="table-note">读表示例：A 组的 4 条中度记录占该组的 20%（4 ÷ 20）。</p></div>
+<figure class="exhibit wide" id="egfr"><figcaption>肠损伤分级与估算肾小球滤过率（eGFR）的关系</figcaption>
+<p>左图每个点代表一条虚构记录，可以看到同一病理等级内 eGFR 的分布。右图依次缩小纳入范围，用空心菱形表示秩相关系数，横线表示其 95% 置信区间。</p>
+<a href="egfr-grade-demo.png" aria-label="查看肠损伤与 eGFR 关系图大图"><img src="egfr-grade-demo.png" width="1920" height="816" alt="虚构数据的双面板图。左侧按未登记、静止、轻度、中度、重度显示 eGFR 散点；右侧比较全部 50 条记录、已登记的 40 条及其中剔除重度后的 33 条记录。"></a>
+<p class="table-note">演示计算中，未登记与静止均按 0 级计入全组分析。区间由各纳入范围内的记录成对重抽样 3,000 次计算。</p></figure>
 </div></section>
 <section class="case-row"><h2>配套交付文件</h2><dl class="outcomes"><div><dt>统计分析需求确认书</dt><dd>供研究团队在分析前逐项确认：比较哪些组、采用哪些指标、每张表要回答什么问题。</dd></div><div><dt>统计复算脚本</dt><dd>把指标处理、组间比较和绘图步骤写成可重复运行的计算，便于团队核对结果和追溯数字来源。</dd></div><div><dt>临床研究章节初稿</dt><dd>将研究方法、图表与对应的结果描述放在一起，让审阅者逐项核对文字和数字。</dd></div></dl></section>
 </main><footer class="wrap"><a href="index.html">返回小跃的个人主页</a></footer>
