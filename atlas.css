@@ -1,0 +1,37 @@
+.hero { grid-template-columns:.85fr 1.15fr; gap:clamp(28px,4.5vw,74px) }
+.jump { display:flex; align-items:baseline; flex-wrap:wrap; column-gap:20px }
+.subtle-link,.gallery figcaption a,.plate-body a { color:#285f6c; text-decoration:underline; text-underline-offset:4px }
+.feature-plot img,.gallery img,.case-link img { display:block; width:100%; height:auto }
+.feature-plot > a,.gallery figure > a { display:block; cursor:zoom-in }
+.feature-plot figcaption { padding:12px 0; color:var(--muted); font-size:.94rem; line-height:1.7 }
+.feature-plot figcaption b { color:var(--ink) }
+.gallery-section,.case-link { border-top:1px solid var(--rule); padding:clamp(36px,5vw,65px) 0 }
+.section-heading { display:flex; justify-content:space-between; gap:16px; align-items:baseline; margin-bottom:26px }
+.section-heading h2,.case-link h2 { font-size:clamp(1.8rem,3vw,2.7rem) }
+.section-heading p { color:var(--muted); font-size:.875rem }
+.gallery { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(15px,2vw,32px) }
+.gallery figure > a { border:1px solid #d7dedc; background:white }
+.gallery figcaption { padding:16px 0 0 }
+.gallery figcaption span { font-size:.875rem; color:#42646d }
+.gallery h3 { font:600 clamp(1.22rem,1.65vw,1.65rem)/1.45 var(--serif); margin:6px 0 10px }
+.gallery figcaption p { line-height:1.8; color:var(--muted); margin-bottom:10px }
+.gallery figcaption a,.plate-body a { font-size:.94rem }
+.plate-body a { display:inline-block; margin-top:10px }
+.case-link { display:grid; grid-template-columns:1fr 1.35fr; align-items:center; gap:clamp(24px,6vw,90px) }
+.case-link img { aspect-ratio:1.95; object-fit:cover }
+.case-link h2 { margin:12px 0 }
+@media(max-width:850px) {
+ .gallery { grid-template-columns:1fr }
+ .gallery figure { display:grid; grid-template-columns:1fr 1fr; gap:20px; align-items:center }
+ .gallery figcaption { padding:0 }
+}
+@media(max-width:760px) {
+ .hero { grid-template-columns:1fr }
+ .case-link { grid-template-columns:1fr }
+ .section-heading { align-items:start; flex-direction:column; gap:6px }
+}
+@media(max-width:560px) {
+ .gallery { gap:28px }
+ .gallery figure { display:block }
+ .gallery figcaption { padding:14px 0 0 }
+}
