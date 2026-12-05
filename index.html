@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#f6f6f2">
 <title>小跃 · 医学毕业论文统计图册</title>
 <meta name="description" content="给医学生的毕业论文统计图册。从研究设计、结局类型和随访方式出发，选择统计方法，阅读图表和临床研究案例。">
-<link rel="stylesheet" href="case-study.css"><link rel="stylesheet" href="atlas.css">
+<link rel="stylesheet" href="case-study.css?v=fig2"><link rel="stylesheet" href="atlas.css">
 </head>
 <body id="top">
 <header class="page-head"><a class="signature" href="#top">小跃<span>医学统计</span></a>
@@ -22,16 +22,16 @@
 <div class="switcher" hidden aria-label="切换统计图" role="group">
 <button type="button" aria-controls="focus-density" aria-pressed="true">联合密度</button><button type="button" aria-controls="focus-points" aria-pressed="false">趋势拟合</button><button type="button" aria-controls="focus-rain" aria-pressed="false">分组分布</button>
 </div></div>
-<figure class="focus-panel" id="focus-density"><figcaption><p class="plot-kind">联合密度图</p><h3>观测最集中在哪里？</h3><p>90 条模拟记录构成这片等高线。颜色越深，附近的记录越密集；上方和右侧的轮廓分别展示腰围、甘油三酯各自的分布。</p><a class="subtle-link" href="atlas-density.png">放大查看</a></figcaption><a class="plot-main" href="atlas-density.png" aria-label="放大联合密度图"><img src="atlas-density.png" alt="带边缘密度曲线的联合密度图，两指标的观测主区沿右上方向分布。"></a></figure>
-<figure class="focus-panel" id="focus-points"><figcaption><p class="plot-kind">带置信带的散点图</p><h3>两个指标一起变化吗？</h3><p>换回同一批记录的原始散点。拟合线概括线性趋势，阴影表示平均趋势的 95% 置信带。这组模拟数据的 Pearson 相关系数为 0.60。</p><a class="subtle-link" href="atlas-association.png">放大查看</a></figcaption><a class="plot-main" href="atlas-association.png" aria-label="放大带置信带的散点图"><img src="atlas-association.png" alt="90 个模拟散点、线性拟合线和平均趋势的 95% 置信带。"></a></figure>
-<figure class="focus-panel" id="focus-rain"><figcaption><p class="plot-kind">云雨图</p><h3>分组以后，还能看到个体吗？</h3><p>按腰围将同一批记录等分为三组。半边小提琴表示平滑分布，散点保留每条记录；白点为中位数，粗线覆盖中间 50% 的观测。</p><a class="subtle-link" href="atlas-raincloud.png">放大查看</a></figcaption><a class="plot-main" href="atlas-raincloud.png" aria-label="放大云雨图"><img src="atlas-raincloud.png" alt="三组半小提琴、个体散点和四分位距并排展示，各组均为 30 条虚构记录。"></a></figure>
+<figure class="focus-panel" id="focus-density"><figcaption><p class="plot-kind">联合密度图</p><h3>观测最集中在哪里？</h3><p>90 条模拟记录构成这片等高线。颜色越深，附近的记录越密集；上方和右侧的轮廓分别展示腰围、甘油三酯各自的分布。</p><a class="subtle-link" href="atlas-density.png?v=fig2">放大查看</a></figcaption><a class="plot-main" href="atlas-density.png?v=fig2" aria-label="放大联合密度图"><img src="atlas-density.png?v=fig2" alt="带边缘密度曲线的联合密度图，两指标的观测主区沿右上方向分布。"></a></figure>
+<figure class="focus-panel" id="focus-points"><figcaption><p class="plot-kind">带置信带的散点图</p><h3>两个指标一起变化吗？</h3><p>换回同一批记录的原始散点。拟合线概括线性趋势，阴影表示平均趋势的 95% 置信带。这组模拟数据的 Pearson 相关系数为 0.60。</p><a class="subtle-link" href="atlas-association.png?v=fig2">放大查看</a></figcaption><a class="plot-main" href="atlas-association.png?v=fig2" aria-label="放大带置信带的散点图"><img src="atlas-association.png?v=fig2" alt="90 个模拟散点、线性拟合线和平均趋势的 95% 置信带。"></a></figure>
+<figure class="focus-panel" id="focus-rain"><figcaption><p class="plot-kind">云雨图</p><h3>分组以后，还能看到个体吗？</h3><p>按腰围将同一批记录等分为三组。半边小提琴表示平滑分布，散点保留每条记录；白点为中位数，粗线覆盖中间 50% 的观测。</p><a class="subtle-link" href="atlas-raincloud.png?v=fig2">放大查看</a></figcaption><a class="plot-main" href="atlas-raincloud.png?v=fig2" aria-label="放大云雨图"><img src="atlas-raincloud.png?v=fig2" alt="三组半小提琴、个体散点和四分位距并排展示，各组均为 30 条虚构记录。"></a></figure>
 </section>
 <section class="gallery-section" id="figures" aria-labelledby="gallery-title">
 <header class="section-heading"><h2 id="gallery-title">统计图册</h2><p>模拟数据绘制 · 点击图像可放大</p></header>
 <div class="gallery">
-<figure><a href="atlas-paired.png" aria-label="放大配对变化图"><img src="atlas-paired.png" width="1160" height="800" alt="24 对基线与随访血压的配对连线图，个体变化方向并不完全相同。"></a><figcaption><span>配对变化图</span><h3>同一批人的血压变了吗？</h3><p>细线连接同一个人的两次测量，菱形连接两次的组均值。先看每个人怎么变，再概括平均变化。</p><a href="#paired">查看配对分析方法</a></figcaption></figure>
-<figure><a href="atlas-forest.png" aria-label="放大调整后优势比森林图"><img src="atlas-forest.png" width="1160" height="800" alt="多因素 Logistic 回归森林图，用菱形标记三个调整后优势比，横线表示 95% 置信区间。"></a><figcaption><span>回归森林图</span><h3>哪些因素与结局有关？</h3><p>点是同一模型调整后的优势比（OR），横线是 95% 置信区间。读图时先确认单位和参照组，再看区间相对 1 的位置。</p><a href="#regression">查看回归分析方法</a></figcaption></figure>
-<figure><a href="atlas-survival.png" aria-label="放大带在险人数的生存曲线"><img src="atlas-survival.png" width="1160" height="800" alt="两组 Kaplan–Meier 曲线随事件发生而下降，图下列出第 0、6、12、18 和 24 个月的在险人数。"></a><figcaption><span>Kaplan–Meier 曲线</span><h3>随访期间，何时发生事件？</h3><p>阶梯下降代表事件发生，短竖线标出删失。图下的在险人数能帮助判断，曲线尾部还有多少人提供信息。</p><a href="#survival">查看生存分析方法</a></figcaption></figure>
+<figure><a href="atlas-paired.png?v=fig2" aria-label="放大配对变化图"><img src="atlas-paired.png?v=fig2" width="1160" height="800" alt="24 对基线与随访血压的配对连线图，个体变化方向并不完全相同。"></a><figcaption><span>配对变化图</span><h3>同一批人的血压变了吗？</h3><p>细线连接同一个人的两次测量，菱形连接两次的组均值。先看每个人怎么变，再概括平均变化。</p><a href="#paired">查看配对分析方法</a></figcaption></figure>
+<figure><a href="atlas-forest.png?v=fig2" aria-label="放大调整后优势比森林图"><img src="atlas-forest.png?v=fig2" width="1160" height="800" alt="多因素 Logistic 回归森林图，用菱形标记三个调整后优势比，横线表示 95% 置信区间。"></a><figcaption><span>回归森林图</span><h3>哪些因素与结局有关？</h3><p>点是同一模型调整后的优势比（OR），横线是 95% 置信区间。读图时先确认单位和参照组，再看区间相对 1 的位置。</p><a href="#regression">查看回归分析方法</a></figcaption></figure>
+<figure><a href="atlas-survival.png?v=fig2" aria-label="放大带在险人数的生存曲线"><img src="atlas-survival.png?v=fig2" width="1160" height="800" alt="两组 Kaplan–Meier 曲线随事件发生而下降，图下列出第 0、6、12、18 和 24 个月的在险人数。"></a><figcaption><span>Kaplan–Meier 曲线</span><h3>随访期间，何时发生事件？</h3><p>阶梯下降代表事件发生，短竖线标出删失。图下的在险人数能帮助判断，曲线尾部还有多少人提供信息。</p><a href="#survival">查看生存分析方法</a></figcaption></figure>
 </div></section>
 <section class="section" id="methods" aria-labelledby="methods-title"><div class="rail"><p class="kicker">毕业论文方法索引</p><h2 id="methods-title">我的数据怎么分析？</h2><p class="aside">先分清观察是否独立、结局是什么类型，以及是否需要考虑随访时间。点开问题，查看适用条件和报告要点。</p></div>
 <div class="plates">

@@ -79,3 +79,17 @@ footer { border-top: 1px solid var(--rule); border-bottom: none; padding: 24px 0
 @media (max-width: 360px) {
   .signature span { display: none }
 }
+
+/* Only scientific annotations and numerical tables use the print figure face. */
+@font-face {
+  font-family: "Figure STIX";
+  src: url("stix-general.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0025, U+002B-0039, U+003D, U+0041-005A, U+0061-007A, U+00B1-00B3, U+00D7, U+03B1-03C9, U+2212;
+}
+.plate-body p, .plate-body td, .focus-panel figcaption > p:not(.plot-kind), .gallery figcaption p, .note {
+  font-family: "Figure STIX", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-variant-numeric: lining-nums tabular-nums;
+}
