@@ -5,18 +5,27 @@
 <meta name="theme-color" content="#f6f6f2">
 <title>小跃 · 医学毕业论文统计图册</title>
 <meta name="description" content="给医学生的毕业论文统计图册。从研究设计、结局类型和随访方式出发，选择统计方法，阅读图表和临床研究案例。">
-<link rel="stylesheet" href="case-study.css?v=fig3"><link rel="stylesheet" href="atlas.css?v=atlas5">
+<link rel="stylesheet" href="case-study.css?v=fig3"><link rel="stylesheet" href="atlas.css?v=atlas6">
 </head>
 <body id="top">
 <header class="page-head"><a class="signature" href="#top">小跃<span>医学统计</span></a>
-<nav aria-label="主导航"><a href="#figures">图册</a><a href="#methods">方法</a><a href="project.html">案例</a></nav></header>
+<nav aria-label="主导航"><details class="atlas-directory">
+<summary>图册目录</summary>
+<div class="directory-panel">
+<div><h2>分布与关联</h2><a href="#focus-density">联合密度图</a><a href="#focus-points">趋势散点图</a><a href="#focus-rain">分组云雨图</a><a href="#figure-spline">限制性立方样条图</a></div>
+<div><h2>诊断与测量</h2><a href="#figure-roc">ROC 曲线</a><a href="#figure-agreement">测量一致性图</a></div>
+<div><h2>变化与结局</h2><a href="#figure-paired">配对差值图</a><a href="#figure-forest">回归森林图</a><a href="#figure-survival">生存曲线</a></div>
+</div></details><a href="#methods">方法</a><a href="project.html">案例</a></nav></header>
 <main>
 <section class="intro-atlas" id="about" aria-labelledby="atlas-title">
 <div class="intro-copy"><p class="kicker">小跃 · 医学生的毕业论文图册</p>
 <h1 id="atlas-title">医学统计图谱</h1>
 <p class="standfirst">从一个临床问题出发，读懂分布、差异与关联，<br>为毕业论文选对统计图。</p>
 <div class="jump"><a class="primary-link" href="#figures">浏览论文图册</a><a class="subtle-link" href="#methods">按问题找方法</a></div></div>
-<img class="intro-landscape" src="atlas-landscape.png" width="1400" height="752" alt="">
+<div class="intro-landscape">
+<video width="960" height="516" poster="atlas-landscape.png" preload="none" loop muted playsinline aria-hidden="true" data-src="atlas-landscape.mp4"></video>
+<button class="motion-toggle" type="button" hidden>暂停动效</button>
+</div>
 </section>
 <section class="focus-section" aria-labelledby="focus-title">
 <div class="focus-heading"><h2 id="focus-title">同一批数据，三种视角</h2>
@@ -42,9 +51,9 @@
 <a href="atlas-agreement.png" aria-label="放大Bland–Altman 一致性图"><img src="atlas-agreement.png" width="1160" height="800" loading="lazy" alt="80 对模拟血压读数的均值与差值散点图。中央实线为平均差，上下虚线为一致性界限。"></a>
 <figcaption><span>Bland–Altman 一致性图</span><h3>两台血压计的读数能差多少？</h3><p>每个点是一对读数。A 平均比 B 高 2.2 mmHg，个体差值的估计一致性界限为 −6.6 至 +11.1 mmHg。</p><a href="#method-agreement">查看一致性分析方法</a></figcaption>
 </figure>
-<figure><a href="atlas-paired.png?v=fig4" aria-label="放大配对变化图"><img src="atlas-paired.png?v=fig4" width="1160" height="800" alt="24 对基线与随访血压的配对连线图，个体变化方向并不完全相同。"></a><figcaption><span>配对变化图</span><h3>同一批人的血压变了吗？</h3><p>细线连接同一个人的两次测量，菱形连接两次的组均值。先看每个人怎么变，再概括平均变化。</p><a href="#paired">查看配对分析方法</a></figcaption></figure>
-<figure><a href="atlas-forest.png?v=fig4" aria-label="放大调整后优势比森林图"><img src="atlas-forest.png?v=fig4" width="1160" height="800" alt="多因素 Logistic 回归森林图，用菱形标记三个调整后优势比，横线表示 95% 置信区间。"></a><figcaption><span>回归森林图</span><h3>哪些因素与结局有关？</h3><p>点是同一模型调整后的优势比（OR），横线是 95% 置信区间。读图时先确认单位和参照组，再看区间相对 1 的位置。</p><a href="#regression">查看回归分析方法</a></figcaption></figure>
-<figure><a href="atlas-survival.png?v=fig4" aria-label="放大带在险人数的生存曲线"><img src="atlas-survival.png?v=fig4" width="1160" height="800" alt="两组 Kaplan–Meier 曲线随事件发生而下降，图下列出第 0、6、12、18 和 24 个月的在险人数。"></a><figcaption><span>Kaplan–Meier 曲线</span><h3>随访期间，何时发生事件？</h3><p>阶梯下降代表事件发生，短竖线标出删失。图下的在险人数能帮助判断，曲线尾部还有多少人提供信息。</p><a href="#survival">查看生存分析方法</a></figcaption></figure>
+<figure id="figure-paired"><a href="atlas-paired.png?v=atlas6" aria-label="放大配对差值图"><img src="atlas-paired.png?v=atlas6" width="1160" height="800" alt="24 个点分别表示每人的随访减基线收缩压差值。平均差为 −7.4 mmHg，95% 置信区间为 −10.3 至 −4.6 mmHg。"></a><figcaption><span>配对差值图</span><h3>同一批人的血压变了吗？</h3><p>每个点代表一个人的血压变化，零线左侧表示随访时下降。上方曲线概括差值的分布，下方菱形和短线表示平均差及其 95% 置信区间。</p><a href="#paired">查看配对分析方法</a></figcaption></figure>
+<figure id="figure-forest"><a href="atlas-forest.png?v=fig4" aria-label="放大调整后优势比森林图"><img src="atlas-forest.png?v=fig4" width="1160" height="800" alt="多因素 Logistic 回归森林图，用菱形标记三个调整后优势比，横线表示 95% 置信区间。"></a><figcaption><span>回归森林图</span><h3>哪些因素与结局有关？</h3><p>点是同一模型调整后的优势比（OR），横线是 95% 置信区间。读图时先确认单位和参照组，再看区间相对 1 的位置。</p><a href="#regression">查看回归分析方法</a></figcaption></figure>
+<figure id="figure-survival"><a href="atlas-survival.png?v=fig4" aria-label="放大带在险人数的生存曲线"><img src="atlas-survival.png?v=fig4" width="1160" height="800" alt="两组 Kaplan–Meier 曲线随事件发生而下降，图下列出第 0、6、12、18 和 24 个月的在险人数。"></a><figcaption><span>Kaplan–Meier 曲线</span><h3>随访期间，何时发生事件？</h3><p>阶梯下降代表事件发生，短竖线标出删失。图下的在险人数能帮助判断，曲线尾部还有多少人提供信息。</p><a href="#survival">查看生存分析方法</a></figcaption></figure>
 </div></section>
 <section class="section" id="methods" aria-labelledby="methods-title"><div class="rail"><p class="kicker">毕业论文方法索引</p><h2 id="methods-title">我的数据怎么分析？</h2><p class="aside">先分清观察是否独立、结局是什么类型，以及是否需要考虑随访时间。点开问题，查看适用条件和报告要点。</p></div>
 <div class="plates">
@@ -77,14 +86,68 @@ for (const mode of modes) mode.addEventListener('click', () => selectPlot(mode))
 selectPlot(modes[0]);
 switcher.hidden = false;
 
-function openLinkedMethod() {
-  const method = document.getElementById(location.hash.slice(1));
-  if (method instanceof HTMLDetailsElement) {
-    method.open = true;
-    method.scrollIntoView();
-  }
+const directory = document.querySelector('.atlas-directory');
+function revealTarget(hash) {
+  const target = document.getElementById(hash.slice(1));
+  if (!target) return;
+  const mode = modes.find(button => button.getAttribute('aria-controls') === target.id);
+  if (mode) selectPlot(mode);
+  if (target instanceof HTMLDetailsElement) target.open = true;
+  if (mode || target instanceof HTMLDetailsElement) target.scrollIntoView();
 }
-openLinkedMethod();
-window.addEventListener('hashchange', openLinkedMethod);
+revealTarget(location.hash);
+window.addEventListener('hashchange', () => revealTarget(location.hash));
+directory.addEventListener('click', event => {
+  const link = event.target.closest('a');
+  if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  directory.open = false;
+  revealTarget(link.hash);
+  const target = document.getElementById(link.hash.slice(1));
+  target.tabIndex = -1;
+  target.focus({preventScroll:true});
+});
+document.addEventListener('click', event => {
+  if (!directory.contains(event.target)) directory.open = false;
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && directory.open) {
+    directory.open = false;
+    directory.querySelector('summary').focus();
+  }
+});
+
+const surface = document.querySelector('.intro-landscape video');
+const toggle = document.querySelector('.motion-toggle');
+const preference = matchMedia('(prefers-reduced-motion: reduce)');
+let motionEnabled = !preference.matches;
+let inView = false;
+function syncMotion() {
+  toggle.textContent = motionEnabled ? '暂停动效' : '播放动效';
+  if (!motionEnabled || !inView || document.hidden) {
+    surface.pause();
+    return;
+  }
+  if (!surface.hasAttribute('src')) surface.src = surface.dataset.src;
+  surface.play().catch(error => {
+    if (error.name === 'AbortError') return;
+    motionEnabled = false;
+    toggle.textContent = '播放动效';
+  });
+}
+toggle.addEventListener('click', () => {
+  motionEnabled = !motionEnabled;
+  syncMotion();
+});
+preference.addEventListener('change', () => {
+  motionEnabled = !preference.matches;
+  syncMotion();
+});
+document.addEventListener('visibilitychange', syncMotion);
+new IntersectionObserver(([entry]) => {
+  inView = entry.isIntersecting;
+  syncMotion();
+}).observe(surface);
+toggle.hidden = false;
+syncMotion();
 </script>
 </body></html>
