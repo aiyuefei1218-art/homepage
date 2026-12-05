@@ -35,3 +35,46 @@
  .gallery figure { display:block }
  .gallery figcaption { padding:14px 0 0 }
 }
+:root {
+  --paper:#fff; --ink:#1d1d1f; --muted:#53565e; --rule:#d6d7db;
+  --serif:-apple-system,BlinkMacSystemFont,"Inter","PingFang SC","Microsoft YaHei",sans-serif;
+  font-family:var(--serif)
+}
+body { width:min(1200px,90%); background:white }
+.page-head { min-height:60px }
+.signature { font-family:var(--serif); font-size:1.28rem; letter-spacing:-.035em }
+.page-head nav { font-size:.92rem }
+.intro-atlas { padding:clamp(50px,6.5vw,88px) 0 clamp(32px,4.4vw,62px); text-align:center }
+.intro-atlas .kicker { font-weight:600; letter-spacing:.035em; color:#63636c }
+.intro-atlas h1 { font-size:clamp(3rem,6.3vw,6rem); font-weight:700; letter-spacing:-.067em; line-height:1.14; margin:14px 0 }
+.intro-atlas .standfirst { margin:0 auto; font-size:clamp(1rem,1.55vw,1.3rem); line-height:1.65; color:#54545b; max-width:40em }
+.jump { justify-content:center; align-items:center; gap:22px; margin-top:22px }
+.primary-link { display:inline-block; padding:10px 19px; border-radius:30px; background:#1464bd; color:white }
+.primary-link:hover { background:#0d55a5; color:white }
+.subtle-link,.gallery figcaption a,.plate-body a { color:#145ca7 }
+.focus-section { background:linear-gradient(120deg,#eff2fb,#f3f1f9 55%,#eef5f7); border-radius:28px; padding:clamp(20px,3vw,42px); margin:0 0 clamp(35px,5vw,62px) }
+.focus-heading { display:flex; align-items:center; justify-content:space-between; gap:16px }
+.focus-heading h2 { font-size:clamp(1.32rem,2.2vw,2rem); letter-spacing:-.045em }
+.switcher { display:inline-flex; flex-wrap:wrap; gap:3px; padding:4px; background:#e1e3eb; border-radius:24px }
+.switcher button { border:0; background:transparent; padding:7px 13px; color:#414450; font:inherit; font-size:.875rem; border-radius:20px; cursor:pointer }
+.switcher button[aria-pressed="true"] { color:#172333; background:white; box-shadow:0 1px 4px #18213e22 }
+.switcher button:focus-visible { outline:2px solid #1464bd; outline-offset:1px }
+.focus-panel { display:grid; grid-template-columns:.68fr 1.32fr; align-items:center; gap:clamp(20px,4vw,64px); margin:24px 0 0 }
+.focus-panel[hidden],.switcher[hidden] { display:none }
+.focus-panel .plot-kind { color:#565b84; font-size:.94rem; font-weight:650 }
+.focus-panel h3 { font-size:clamp(1.65rem,2.8vw,2.6rem); line-height:1.25; letter-spacing:-.04em; margin:12px 0 }
+.focus-panel figcaption > p:not(.plot-kind) { font-size:1rem; line-height:1.8; color:#4b5060 }
+.focus-panel figcaption > a { display:inline-block; margin-top:18px; font-size:.94rem }
+.plot-main { display:block; background:white; border-radius:15px; overflow:hidden; cursor:zoom-in }
+.plot-main img { display:block; width:100%; height:auto }
+.gallery figure > a { border-radius:14px; overflow:hidden }
+.gallery h3,.rail h2,.case-link h2,.section-heading h2 { letter-spacing:-.04em }
+.plate summary > span { font-weight:560 }
+@media(max-width:760px) {
+  .focus-heading { align-items:flex-start; flex-direction:column }
+  .focus-panel { grid-template-columns:1fr; gap:18px }
+  .plot-main { grid-row:1 }
+  .focus-panel h3 { margin:7px 0 }
+  .intro-atlas .standfirst br { display:none }
+  .switcher button { padding:8px 11px }
+}
