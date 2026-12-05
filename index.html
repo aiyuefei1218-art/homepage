@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#f6f6f2">
 <title>小跃 · 医学毕业论文统计图册</title>
 <meta name="description" content="给医学生的毕业论文统计图册。从研究设计、结局类型和随访方式出发，选择统计方法，阅读图表和临床研究案例。">
-<link rel="stylesheet" href="case-study.css?v=fig3"><link rel="stylesheet" href="atlas.css?v=atlas9">
+<link rel="stylesheet" href="case-study.css?v=fig3"><link rel="stylesheet" href="atlas.css?v=roc10">
 </head>
 <body id="top">
 <header class="page-head"><a class="signature" href="#top">小跃<span>医学统计</span></a>
@@ -40,8 +40,8 @@
 <header class="section-heading"><h2 id="gallery-title">统计图册</h2><p>模拟数据绘制 · 点击图像可放大</p></header>
 <div class="gallery">
 <figure id="figure-roc">
-<a href="atlas-roc.png?v=atlas9" aria-label="放大ROC 曲线"><img src="atlas-roc.png?v=atlas9" width="1160" height="926" loading="lazy" alt="左侧为 ROC 阶梯曲线，右侧为 80 个阳性与 120 个阴性样本的评分分布。"></a>
-<figcaption><span>ROC 曲线</span><h3>一项评分能区分阳性和阴性吗？</h3><p>先看右侧两组评分重叠多少，再看左侧改变阈值时灵敏度与假阳性率如何变化。这组模拟数据的 AUC 为 0.83。</p><a href="#method-roc">查看ROC 分析方法</a></figcaption>
+<a href="atlas-roc.png?v=roc10" aria-label="放大 ROC 六面板验证图"><img src="atlas-roc.png?v=roc10" width="2280" height="1453" loading="lazy" alt="模拟验证结果。内部 200 人，AUC 0.83；外部 300 人，AUC 0.76。评分达到 1.0 判为阳性时，外部样本中有 76 人真阳性、44 人漏判、40 人误判为阳性、140 人真阴性。"></a>
+<figcaption><span>ROC 与诊断验证</span><h3>换一批人，这项评分还能区分阳性和阴性吗？</h3><p>两组模拟人群采用相同阈值。上排比较 ROC 和诊断指标，下排的每个点代表一个人的评分。外部队列有 120 名阳性者，其中 44 人落在阈值以下，右下角显示调整阈值后，漏判和误判为阳性的人数怎样此消彼长。</p><a href="atlas-roc.png?v=roc10">放大整图</a>　<a href="#method-roc">查看分析方法</a></figcaption>
 </figure>
 <figure id="figure-spline">
 <a href="atlas-spline.png?v=atlas9" aria-label="放大限制性立方样条图"><img src="atlas-spline.png?v=atlas9" width="1160" height="926" loading="lazy" alt="模拟数据的样条曲线在中段较平缓，在较高 BMI 区间上升，尾部置信带变宽。"></a>
@@ -58,7 +58,7 @@
 <section class="section" id="methods" aria-labelledby="methods-title"><div class="rail"><p class="kicker">毕业论文方法索引</p><h2 id="methods-title">我的数据怎么分析？</h2><p class="aside">先分清观察是否独立、结局是什么类型，以及是否需要考虑随访时间。点开问题，查看适用条件和报告要点。</p></div>
 <div class="plates">
 <details class="plate" id="method-roc"><summary><span>怎样评价评分区分阳性与阴性的能力？</span><small>ROC / AUC</small></summary>
-<div class="plate-body"><p>用同一批受试者的连续评分和二分类参考结局作图。每个阈值对应一组灵敏度和特异度。AUC 为 0.83 表示随机各抽一名阳性者与阴性者，阳性者评分更高的概率约为 83%（同分计半）。论文中应给出验证样本、AUC 及其置信区间；若报告诊断阈值，还需列出该阈值的灵敏度和特异度。</p><a href="https://cran.r-project.org/web/packages/pROC/refman/pROC.html">pROC 方法文档</a></div></details>
+<div class="plate-body"><p>分别在两个独立模拟队列中，用连续评分和参考结局计算 ROC。内部队列有 80 名阳性者、120 名阴性者，外部队列分别为 120 名和 180 名。AUC 描述随机抽取一对阳性和阴性样本时，阳性者评分更高的概率（同分计半）。两队列都按预设的 1.0 阈值判定，评分达到阈值即判为阳性。AUC 及阈值处灵敏度、特异度的 95% 置信区间，均由队列内按阳性、阴性分层重抽样 2,000 次的百分位数计算。</p><a href="https://cran.r-project.org/web/packages/pROC/refman/pROC.html">pROC 方法文档</a></div></details>
 <details class="plate" id="method-spline"><summary><span>连续指标与结局之间有没有弯曲的趋势？</span><small>限制性立方样条</small></summary>
 <div class="plate-body"><p>本例用 Logistic 回归拟合二分类结局，以样条表示 BMI，并调整年龄。四个结点位于 BMI 的第 5、35、65、95 百分位，以 24 kg/m² 为参照计算 OR 和逐点置信区间。读图时关注置信带在尾部有多宽；如需判断非线性，可用似然比检验比较协变量相同的线性模型与样条模型。</p><a href="https://rdrr.io/cran/Hmisc/man/rcspline.eval.html">Hmisc 样条文档</a></div></details>
 <details class="plate" id="method-agreement"><summary><span>两种测量方法的偏差在可接受范围内吗？</span><small>Bland–Altman</small></summary>
