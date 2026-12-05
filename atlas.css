@@ -49,19 +49,19 @@ body { width:min(1200px,90%); background:white }
 .intro-atlas h1 { font-size:clamp(3rem,6.3vw,6rem); font-weight:700; letter-spacing:-.067em; line-height:1.14; margin:14px 0 }
 .intro-atlas .standfirst { margin:0 auto; font-size:clamp(1rem,1.55vw,1.3rem); line-height:1.65; color:#54545b; max-width:40em }
 .jump { justify-content:center; align-items:center; gap:22px; margin-top:22px }
-.primary-link { display:inline-block; padding:10px 19px; border-radius:30px; background:#1464bd; color:white }
-.primary-link:hover { background:#0d55a5; color:white }
-.subtle-link,.gallery figcaption a,.plate-body a { color:#145ca7 }
-.focus-section { background:linear-gradient(120deg,#eff2fb,#f3f1f9 55%,#eef5f7); border-radius:28px; padding:clamp(20px,3vw,42px); margin:0 0 clamp(35px,5vw,62px) }
+.primary-link { display:inline-block; padding:10px 19px; border-radius:30px; background:#154e84; color:white }
+.primary-link:hover { background:#0d375f; color:white }
+.subtle-link,.gallery figcaption a,.plate-body a { color:#195389 }
+.focus-section { background:linear-gradient(120deg,#e7eef6,#f0f3f8 55%,#f4f5f8); border-radius:28px; padding:clamp(20px,3vw,42px); margin:0 0 clamp(35px,5vw,62px) }
 .focus-heading { display:flex; align-items:center; justify-content:space-between; gap:16px }
 .focus-heading h2 { font-size:clamp(1.32rem,2.2vw,2rem); letter-spacing:-.045em }
-.switcher { display:inline-flex; flex-wrap:wrap; gap:3px; padding:4px; background:#e1e3eb; border-radius:24px }
+.switcher { display:inline-flex; flex-wrap:wrap; gap:3px; padding:4px; background:#d6e1eb; border-radius:24px }
 .switcher button { border:0; background:transparent; padding:7px 13px; color:#414450; font:inherit; font-size:.875rem; border-radius:20px; cursor:pointer }
 .switcher button[aria-pressed="true"] { color:#172333; background:white; box-shadow:0 1px 4px #18213e22 }
-.switcher button:focus-visible { outline:2px solid #1464bd; outline-offset:1px }
+.switcher button:focus-visible { outline:2px solid #154e84; outline-offset:1px }
 .focus-panel { display:grid; grid-template-columns:.68fr 1.32fr; align-items:center; gap:clamp(20px,4vw,64px); margin:24px 0 0 }
 .focus-panel[hidden],.switcher[hidden] { display:none }
-.focus-panel .plot-kind { color:#565b84; font-size:.94rem; font-weight:650 }
+.focus-panel .plot-kind { color:#4c6280; font-size:.94rem; font-weight:650 }
 .focus-panel h3 { font-size:clamp(1.65rem,2.8vw,2.6rem); line-height:1.25; letter-spacing:-.04em; margin:12px 0 }
 .focus-panel figcaption > p:not(.plot-kind) { font-size:1rem; line-height:1.8; color:#4b5060 }
 .focus-panel figcaption > a { display:inline-block; margin-top:18px; font-size:.94rem }
@@ -85,8 +85,8 @@ body { width:min(1200px,90%); background:white }
   text-align:left;
 }
 .intro-copy { position:relative; z-index:1 }
-.intro-atlas .kicker { color:#506285 }
-.intro-atlas h1 { color:#182943; font-size:clamp(2.8rem,5.5vw,5rem) }
+.intro-atlas .kicker { color:#405b78 }
+.intro-atlas h1 { color:#142f4d; font-size:clamp(2.8rem,5.5vw,5rem) }
 .intro-atlas .standfirst { margin-left:0 }
 .intro-atlas .jump { justify-content:flex-start }
 .intro-landscape { width:100%; height:auto; display:block }
@@ -110,16 +110,16 @@ body { width:min(1200px,90%); background:white }
   background:#fff; border:1px solid #e2e5ed; border-radius:14px;
   box-shadow:0 12px 32px #26385814;
 }
-.directory-panel h2 { font:600 .82rem/1.4 var(--serif); color:#64708a; margin:0 0 8px }
+.directory-panel h2 { font:600 .82rem/1.4 var(--serif); color:#596779; margin:0 0 8px }
 .directory-panel a { display:block; padding:6px 0; line-height:1.45 }
-.directory-panel a:hover { color:#345598; text-decoration:underline; text-underline-offset:3px }
+.directory-panel a:hover { color:#1b5285; text-decoration:underline; text-underline-offset:3px }
 .intro-landscape { position:relative }
 .intro-landscape video { width:100%; height:auto; display:block }
 .motion-toggle {
   position:absolute; bottom:0; right:2%; background:white; border:1px solid #d6dce8;
-  border-radius:18px; padding:5px 11px; color:#57657c; font:inherit; font-size:.75rem; cursor:pointer;
+  border-radius:18px; padding:5px 11px; color:#4a5c70; font:inherit; font-size:.75rem; cursor:pointer;
 }
-.motion-toggle:focus-visible { outline:2px solid #3466a0; outline-offset:2px }
+.motion-toggle:focus-visible { outline:2px solid #1b5285; outline-offset:2px }
 @media(max-width:560px) {
   .directory-panel { grid-template-columns:1fr; gap:14px; padding:18px 20px }
   .directory-panel > div { display:flex; gap:0 14px; flex-wrap:wrap }
