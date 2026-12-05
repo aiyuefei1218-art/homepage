@@ -78,3 +78,20 @@ body { width:min(1200px,90%); background:white }
   .intro-atlas .standfirst br { display:none }
   .switcher button { padding:8px 11px }
 }
+
+.intro-atlas {
+  display:grid; grid-template-columns:1fr 1.05fr; align-items:center;
+  gap:clamp(12px,2vw,36px); padding:clamp(38px,5vw,72px) 0;
+  text-align:left;
+}
+.intro-copy { position:relative; z-index:1 }
+.intro-atlas .kicker { color:#506285 }
+.intro-atlas h1 { color:#182943; font-size:clamp(2.8rem,5.5vw,5rem) }
+.intro-atlas .standfirst { margin-left:0 }
+.intro-atlas .jump { justify-content:flex-start }
+.intro-landscape { width:100%; height:auto; display:block }
+.gallery { row-gap:clamp(32px,4vw,60px) }
+@media(max-width:760px) {
+  .intro-atlas { grid-template-columns:1fr; gap:4px; padding:32px 0 16px }
+  .intro-landscape { width:min(100%,430px); justify-self:center }
+}
