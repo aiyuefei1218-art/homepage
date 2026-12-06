@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#f6f6f2">
 <title>小跃 · 医学毕业论文统计图册</title>
 <meta name="description" content="给医学生的毕业论文统计图册。从研究设计、结局类型和随访方式出发，选择统计方法，阅读图表和临床研究案例。">
-<link rel="stylesheet" href="case-study.css?v=fig3"><link rel="stylesheet" href="atlas.css?v=cases11">
+<link rel="stylesheet" href="case-study.css?v=fig3"><link rel="stylesheet" href="atlas.css?v=survival12">
 </head>
 <body id="top">
 <header class="page-head"><a class="signature" href="#top">小跃<span>医学统计</span></a>
@@ -38,14 +38,22 @@
 </section>
 <section class="gallery-section" id="figures" aria-labelledby="gallery-title">
 <header class="section-heading"><h2 id="gallery-title">统计图册</h2><p>模拟数据绘制 · 点击图像可放大</p></header>
+<nav class="gallery-jumps" aria-label="组合图导航"><a href="#figure-roc">诊断验证</a><a href="#figure-spline">剂量反应</a><a href="#figure-survival">生存分析</a></nav>
 <div class="gallery">
-<figure id="figure-roc">
+<figure class="gallery-feature" id="figure-roc">
+<figcaption><div><span>ROC 与诊断验证</span><h3>同一评分，换一批人还准吗？</h3></div>
+<div><p>内部队列的 AUC 为 0.83，外部队列为 0.76。对照下排的评分分布，可以看到同一阈值下哪些人会被漏判。</p><div class="figure-links"><a href="method-roc.html">阅读案例</a><a href="atlas-roc.png?v=roc10">放大整图</a></div></div></figcaption>
 <a href="atlas-roc.png?v=roc10" aria-label="放大 ROC 六面板验证图"><img src="atlas-roc.png?v=roc10" width="2280" height="1453" loading="lazy" alt="模拟验证结果。内部 200 人，AUC 0.83；外部 300 人，AUC 0.76。评分达到 1.0 判为阳性时，外部样本中有 76 人真阳性、44 人漏判、40 人误判为阳性、140 人真阴性。"></a>
-<figcaption><span>ROC 与诊断验证</span><h3>换一批人，这项评分还能区分阳性和阴性吗？</h3><p>两组模拟人群采用相同阈值。上排比较 ROC 和诊断指标，下排的每个点代表一个人的评分。外部队列有 120 名阳性者，其中 44 人落在阈值以下，右下角显示调整阈值后，漏判和误判为阳性的人数怎样此消彼长。</p><a href="atlas-roc.png?v=roc10">放大整图</a>　<a href="method-roc.html">查看分析方法</a></figcaption>
 </figure>
-<figure id="figure-spline">
+<figure class="gallery-feature" id="figure-spline">
+<figcaption><div><span>限制性立方样条</span><h3>BMI 与结局之间，哪一段变化最快？</h3></div>
+<div><p>以 BMI 24 为参照，BMI 28 对应的 OR 为 1.54（95% CI 1.15–2.06）。对照样本分布，可看出曲线上哪些位置的观测较少。</p><div class="figure-links"><a href="method-spline.html">阅读案例</a><a href="atlas-spline.png?v=cases11">放大整图</a></div></div></figcaption>
 <a href="atlas-spline.png?v=cases11" aria-label="放大限制性立方样条图"><img src="atlas-spline.png?v=cases11" width="2360" height="1310" loading="lazy" alt="1,200 人的模拟 BMI 分布、年龄调整的样条曲线和相对 BMI 24 的六个代表值。BMI 28 的 OR 为 1.54，95% CI 1.15～2.06。"></a>
-<figcaption><span>限制性立方样条图</span><h3>体重指数与结局的关联是直线吗？</h3><p>沿左侧共用的 BMI 横轴，把样本分布与年龄调整后的曲线对照起来。右侧列出 BMI 20 至 30 的六个代表值，以 24 为参照，可直接读取 OR 和 95% 置信区间。</p><a href="atlas-spline.png?v=cases11">放大整图</a>　<a href="method-spline.html">阅读样条案例</a></figcaption>
+</figure>
+<figure class="gallery-feature" id="figure-survival">
+<figcaption><div><span>Kaplan–Meier 生存分析</span><h3>随访到第 24 个月，还有多少人未发生事件？</h3></div>
+<div><p>第 24 个月，两组的估计无事件生存率为 47.9% 和 28.0%。此时仍在险的分别有 15 人和 10 人，读曲线尾部时可以同时对照置信区间。</p><div class="figure-links"><a href="method-survival.html">阅读案例</a><a href="atlas-survival.png?v=survival12">放大整图</a></div></div></figcaption>
+<a href="atlas-survival.png?v=survival12" aria-label="放大生存分析组合图"><picture><source media="(max-width: 600px)" srcset="atlas-survival-mobile.png?v=survival12" width="970" height="1760"><img src="atlas-survival.png?v=survival12" width="2552" height="1287" loading="lazy" alt="A、B 两组无事件生存曲线及逐点 95% 置信带，曲线下列出在险人数，另列第 6、12、24 个月的生存率和置信区间。"></picture></a>
 </figure>
 <figure id="figure-agreement">
 <a href="atlas-agreement.png?v=atlas9" aria-label="放大Bland–Altman 一致性图"><img src="atlas-agreement.png?v=atlas9" width="1160" height="926" loading="lazy" alt="80 对模拟血压读数的均值与差值散点图。中央实线为平均差，上下虚线为一致性界限。"></a>
@@ -53,7 +61,6 @@
 </figure>
 <figure id="figure-paired"><a href="atlas-paired.png?v=atlas9" aria-label="放大配对差值图"><img src="atlas-paired.png?v=atlas9" width="1160" height="926" alt="24 个点分别表示每人的随访减基线收缩压差值。平均差为 −7.4 mmHg，95% 置信区间为 −10.3 至 −4.6 mmHg。"></a><figcaption><span>配对差值图</span><h3>同一批人的血压变了吗？</h3><p>每个点代表一个人的血压变化，零线左侧表示随访时下降。上方曲线概括差值的分布，下方菱形和短线表示平均差及其 95% 置信区间。</p><a href="method-paired.html">查看配对分析方法</a></figcaption></figure>
 <figure id="figure-forest"><a href="atlas-forest.png?v=atlas9" aria-label="放大调整后优势比森林图"><img src="atlas-forest.png?v=atlas9" width="1160" height="800" alt="多因素 Logistic 回归森林图，用菱形标记三个调整后优势比，横线表示 95% 置信区间。"></a><figcaption><span>回归森林图</span><h3>哪些因素与结局有关？</h3><p>点是同一模型调整后的优势比（OR），横线是 95% 置信区间。读图时先确认单位和参照组，再看区间相对 1 的位置。</p><a href="method-regression.html">查看回归分析方法</a></figcaption></figure>
-<figure id="figure-survival"><a href="atlas-survival.png?v=atlas9" aria-label="放大带在险人数的生存曲线"><img src="atlas-survival.png?v=atlas9" width="1160" height="926" alt="两组 Kaplan–Meier 曲线随事件发生而下降，图下列出第 0、6、12、18 和 24 个月的在险人数。"></a><figcaption><span>Kaplan–Meier 曲线</span><h3>随访期间，何时发生事件？</h3><p>阶梯下降代表事件发生，短竖线标出删失，色带为逐点 95% 置信区间。图下的在险人数能帮助判断，曲线尾部还有多少人提供信息。</p><a href="method-survival.html">查看生存分析方法</a></figcaption></figure>
 </div></section>
 <section class="gallery-section method-library" id="methods" aria-labelledby="methods-title">
 <header class="section-heading"><h2 id="methods-title">统计方法案例</h2><p>9 个模拟研究 · 按研究问题选读</p></header>
@@ -83,8 +90,8 @@
 <div class="method-thumb"><img loading="lazy" src="atlas-forest.png?v=atlas9" alt=""></div>
 <div class="method-copy"><span class="method-name">多因素 Logistic 回归</span><h3>调整其他因素后，哪些指标仍与结局相关？</h3><p>从同一个模型中读取年龄、收缩压和暴露状态的调整后 OR。</p><span class="read-case">阅读案例 <span aria-hidden="true">↗</span></span></div></a></article>
 <article class="method-card" id="survival"><a href="method-survival.html">
-<div class="method-thumb"><img loading="lazy" src="atlas-survival.png?v=atlas9" alt=""></div>
-<div class="method-copy"><span class="method-name">Kaplan–Meier 生存分析</span><h3>随访时间不同，怎样比较无事件概率？</h3><p>每组 70 人，从阶梯曲线、删失标记和在险人数读取随访结果。</p><span class="read-case">阅读案例 <span aria-hidden="true">↗</span></span></div></a></article>
+<div class="method-thumb"><img loading="lazy" src="atlas-survival.png?v=survival12" alt=""></div>
+<div class="method-copy"><span class="method-name">Kaplan–Meier 生存分析</span><h3>随访时间不同，怎样比较无事件概率？</h3><p>比较两组各 70 人在第 6、12、24 个月的无事件生存率。</p><span class="read-case">阅读案例 <span aria-hidden="true">↗</span></span></div></a></article>
 </div></section>
 <section class="case-link" id="works"><a href="project.html" aria-label="阅读慢性肾脏病与胃肠黏膜损伤项目案例"><img loading="lazy" src="slides-cover.jpg" alt="载玻片静物概念配图"></a><div><p class="kicker">完整案例</p><h2>慢性肾脏病与胃肠黏膜损伤</h2><p class="standfirst">从病理分级到 eGFR，沿着一个临床问题，看指标定义、统计图表和论文结果怎样对应起来。</p><a class="text-link" href="project.html">阅读项目案例</a></div></section>
 </main><footer><span>小跃 · 医学毕业论文统计图册</span><a href="#top">回到篇首</a></footer>

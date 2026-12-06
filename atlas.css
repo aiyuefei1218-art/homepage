@@ -127,11 +127,22 @@ body { width:min(1200px,90%); background:white }
   .directory-panel a { padding:6px 0 }
 }
 
-/* Keep the six validation panels legible at the gallery's normal reading size. */
-.gallery :is(#figure-roc, #figure-spline) { grid-column:1 / -1; display:grid; grid-template-columns:minmax(0,2.5fr) minmax(200px,1fr); align-items:center; gap:clamp(18px,3vw,42px) }
-.gallery :is(#figure-roc, #figure-spline) figcaption { padding:0 }
-@media(max-width:850px) {
-  .gallery :is(#figure-roc, #figure-spline) { grid-template-columns:minmax(0,1fr); gap:14px }
+/* Full-width composite plates, followed by the three individual figures. */
+.gallery-jumps { display:flex; flex-wrap:wrap; gap:10px 24px; margin:-8px 0 28px; font-size:.93rem; color:#245c57 }
+.gallery-jumps a { padding:5px 0; border-bottom:1px solid #9cb8ae }
+.gallery .gallery-feature { grid-column:1/-1; display:block; scroll-margin:20px; padding-top:22px; border-top:1px solid var(--rule) }
+.gallery .gallery-feature figcaption { display:grid; grid-template-columns:1fr 1fr; gap:clamp(24px,6vw,88px); align-items:start; padding:0 0 22px }
+.gallery-feature figcaption span { color:#35625c; font-weight:600; letter-spacing:.035em }
+.gallery-feature figcaption h3 { font-size:clamp(1.4rem,2.5vw,2.15rem); text-wrap:balance; margin:6px 0 0 }
+.gallery-feature figcaption p { max-width:38em; margin:0 0 8px }
+.figure-links { display:flex; flex-wrap:wrap; gap:20px }
+.gallery .gallery-feature > a { border:1px solid #e0e6e3; border-radius:6px }
+@media(max-width:700px) {
+  .gallery .gallery-feature figcaption { grid-template-columns:1fr; gap:9px; padding-bottom:15px }
+  .gallery-jumps { margin:0 0 18px }
+}
+@media(max-width:600px) {
+  .lesson-figure picture img { max-height:none }
 }
 
 .method-cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(16px,2vw,30px) }
