@@ -1,10 +1,16 @@
+@font-face {
+  font-family:"Ferry Display";
+  src:url("ferry-display.woff") format("woff");
+  font-display:swap;
+  font-weight:600;
+}
 :root {
   color-scheme: light;
   --paper: #f6f6f2;
   --ink: #172d35;
   --muted: #52636a;
   --rule: #c8d1d0;
-  --serif: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
+  --serif: "Ferry Display", "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
   font-family: "Inter", "PingFang SC", "Microsoft YaHei", sans-serif;
   background: var(--paper);
   color: var(--ink);
