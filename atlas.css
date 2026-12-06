@@ -217,10 +217,26 @@ html:has(.intro-atlas) { container-type:inline-size }
 .workflow { border-top:1px solid var(--rule); padding:clamp(34px,5vw,66px) 0; scroll-margin:16px }
 .workflow h2 { font-size:clamp(1.8rem,3vw,2.7rem); letter-spacing:0 }
 .workflow header p { margin:9px 0 0; color:#525e65; line-height:1.75 }
-.workflow-steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(16px,2.8vw,40px); padding:0; margin:26px 0; list-style:none }
-.workflow-steps li { display:grid; grid-template-rows:auto 1fr auto auto; align-content:start; min-width:0; border-top:2px solid #75938f; padding-top:16px }
-.workflow-steps h3 { display:flex; align-items:center; justify-content:space-between; margin:0; color:#183e46; font-size:clamp(1.28rem,2vw,1.65rem) }
-.workflow-steps li:not(:last-child) h3::after { content:'→'; color:#789493; font-weight:400 }
+.workflow-steps {
+  --step-gap:clamp(30px,3vw,44px);
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0 var(--step-gap);
+  padding:0; margin:26px 0; list-style:none
+}
+.workflow-steps li {
+  position:relative; display:grid; grid-template-rows:auto 1fr auto auto;
+  min-width:0; padding:clamp(15px,1.6vw,24px); background:#fff;
+  border:1px solid #bdd0ca; border-radius:12px
+}
+@supports (grid-template-rows:subgrid) {
+  .workflow-steps li { grid-row:span 4; grid-template-rows:subgrid }
+}
+.workflow-steps h3 { margin:0; color:#183e46; font-size:clamp(1.28rem,2vw,1.65rem) }
+.workflow-steps li:not(:last-child)::after {
+  content:""; position:absolute; left:calc(100% + var(--step-gap) / 2 + 1px); top:50%;
+  width:20px; height:12px; transform:translate(-50%,-50%); background:#507a71;
+  clip-path:polygon(0 43%,78% 43%,58% 8%,65% 0,100% 50%,65% 100%,58% 92%,78% 57%,0 57%);
+  pointer-events:none
+}
 .workflow-steps li > p { margin:9px 0 16px; color:#45565c; line-height:1.7; font-size:.98rem }
 .workflow-steps li > a { display:block; cursor:zoom-in; border:1px solid #dfe8e4; border-radius:6px; overflow:hidden }
 .workflow-steps img { display:block; width:100%; height:auto }
@@ -228,9 +244,9 @@ html:has(.intro-atlas) { container-type:inline-size }
 .workflow-output strong,.workflow-start strong { color:#205d53; margin-right:.7em }
 .workflow-start { border-top:1px solid #e2e9e6; padding-top:16px; color:#45565c; font-size:.94rem; line-height:1.7 }
 @media(max-width:800px) {
-  .workflow-steps { grid-template-columns:1fr; gap:28px }
-  .workflow-steps li { grid-template-rows:auto }
-  .workflow-steps li:not(:last-child) h3::after { content:'↓' }
+  .workflow-steps { --step-gap:32px; grid-template-columns:1fr; gap:var(--step-gap) 0 }
+  .workflow-steps li { grid-row:auto; grid-template-rows:auto }
+  .workflow-steps li:not(:last-child)::after { left:50%; top:calc(100% + var(--step-gap) / 2 + 1px); transform:translate(-50%,-50%) rotate(90deg) }
   .workflow-steps img { max-height:320px; object-fit:contain }
 }
 

@@ -99,3 +99,8 @@ footer { border-top: 1px solid var(--rule); border-bottom: none; padding: 24px 0
   font-family: "Figure STIX", "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
   font-variant-numeric: lining-nums tabular-nums;
 }
+
+.sample-pages { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(12px,2vw,28px) }
+.sample-pages img { display:block; width:100%; height:auto; border:1px solid var(--rule) }
+.sample-pages span { display:block; margin-top:.6em; font-size:.9rem; color:var(--muted) }
+@media(max-width:540px) { .sample-pages { grid-template-columns:1fr } }
