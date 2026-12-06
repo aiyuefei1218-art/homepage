@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>同一项评分，换个队列还准吗？ · 小跃医学统计</title><meta name="description" content="在内部和外部两个模拟队列中，用同一阈值核对漏判和误判。">
+<title>同一项评分，换个队列还准吗？ · 医学统计摆渡者</title><meta name="description" content="在内部和外部两个模拟队列中，用同一阈值核对漏判和误判。">
 <link rel="stylesheet" href="case-study.css?v=fig3"><link rel="stylesheet" href="atlas.css?v=cases11"></head>
-<body id="top"><header class="page-head"><a class="signature" href="index.html">小跃<span>医学统计</span></a><nav aria-label="主导航"><a href="index.html#figures">图册</a><a href="index.html#methods">方法案例</a></nav></header>
+<body id="top"><header class="page-head"><a class="signature" href="index.html">医学统计摆渡者</a><nav aria-label="主导航"><a href="index.html#figures">图册</a><a href="index.html#methods">方法案例</a></nav></header>
 <main class="lesson"><a class="back-index" href="index.html#method-roc">← 返回方法案例</a>
 <header class="lesson-head"><p class="kicker">ROC 与诊断验证 · 模拟案例</p><h1>同一项评分，换个队列还准吗？</h1><p class="standfirst">在内部和外部两个模拟队列中，用同一阈值核对漏判和误判。</p></header>
 <figure class="lesson-figure"><a href="atlas-roc.png?v=roc10" aria-label="放大案例配图"><img src="atlas-roc.png?v=roc10" alt="两个队列的 ROC 曲线、个体评分和固定阈值的诊断表现。"></a><figcaption><span>两个队列的 ROC 曲线、个体评分和固定阈值的诊断表现。</span><a href="atlas-roc.png?v=roc10">放大整图</a></figcaption></figure>
 <div class="lesson-text"><section><h2>怎样读图</h2><p>沿左、中两列比较内部与外部队列。上排读取 AUC，下排观察两组评分的重叠；右下图显示阈值改变时两种判错人数的变化。</p></section><section><h2>分析方法</h2><p>分别在两个独立模拟队列中，用连续评分和参考结局计算 ROC。内部队列有 80 名阳性者、120 名阴性者，外部队列分别为 120 名和 180 名。AUC 描述随机抽取一对阳性和阴性样本时，阳性者评分更高的概率（同分计半）。两队列都按预设的 1.0 阈值判定，评分达到阈值即判为阳性。AUC 及阈值处灵敏度、特异度的 95% 置信区间，均由队列内按阳性、阴性分层重抽样 2,000 次的百分位数计算。</p></section><section class="lesson-result"><h2>结果怎么写</h2><p>内部队列的 AUC 为 0.83，外部队列为 0.76。以评分 ≥ 1.0 判阳时，外部队列 120 名阳性者中有 76 人被检出，180 名阴性者中有 140 人被正确判阴。</p></section><p><a class="subtle-link" href="https://cran.r-project.org/web/packages/pROC/refman/pROC.html">pROC 方法文档</a></p></div></main>
-<footer><span>小跃 · 医学毕业论文图册</span><a href="index.html#methods">全部方法案例</a></footer></body></html>
+<footer><span>医学统计摆渡者</span><a href="index.html#methods">全部方法案例</a></footer></body></html>

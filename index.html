@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f6f6f2">
-<title>小跃 · 医学论文统计支持</title>
+<title>医学统计摆渡者 · 医学论文统计支持</title>
 <meta name="description" content="面向医学生与临床研究者的论文统计支持。了解数据分析、统计推断和结论诊断的工作流程，查看模拟分析图表与项目交付示例。">
-<link rel="stylesheet" href="case-study.css?v=fig3"><link rel="stylesheet" href="atlas.css?v=workflow15">
+<link rel="stylesheet" href="case-study.css?v=fig3"><link rel="stylesheet" href="atlas.css?v=ferryman16">
 </head>
 <body id="top">
-<header class="page-head"><a class="signature" href="#top">小跃<span>医学统计</span></a>
+<header class="page-head"><a class="signature" href="#top">医学统计摆渡者</a>
 <nav aria-label="主导航"><a href="#workflow">工作流程</a><a href="#works">案例</a><a href="#figures">图表</a></nav></header>
 <main>
 <section class="intro-atlas" id="about" aria-labelledby="atlas-title">
-<div class="intro-copy"><p class="kicker">小跃 · 面向医学生与临床研究者</p>
-<h1 id="atlas-title">医学论文<br>统计支持</h1>
+<div class="intro-copy"><p class="kicker">面向医学生与临床研究者的论文统计支持</p>
+<h1 id="atlas-title">医学统计<wbr>摆渡者</h1>
 <p class="standfirst">从整理研究数据，到估计效应，再到核对论文结论。帮你把每一句结果，落实到一张图、一张表或一个可以复算的数字。</p>
 <div class="jump"><a class="primary-link" href="#workflow">了解工作流程</a><a class="subtle-link" href="project.html#outputs">看交付样例</a></div></div>
 <div class="intro-landscape">
-<video width="960" height="516" poster="atlas-landscape.png?v=atlas9" preload="none" loop muted playsinline aria-hidden="true" data-src="atlas-landscape.mp4?v=atlas9"></video>
+<img class="ferryman-art" src="ferryman-hero.webp" width="1536" height="1024" fetchpriority="high" alt="一位身穿靛蓝布衣的摆渡者撑着木舟，青色水纹在船边展开，形似统计图中的等高线。">
 <button class="motion-toggle" type="button" hidden>暂停动效</button>
 </div>
 </section>
@@ -120,7 +120,7 @@
 <div class="method-copy"><span class="method-name">Kaplan–Meier 生存分析</span><h3>随访时间不同，怎样比较无事件概率？</h3><p>比较两组各 70 人在第 6、12、24 个月的无事件生存率。</p></div></a></article>
 </div></section>
 
-</main><footer><span>小跃 · 医学论文统计支持</span><a href="#top">回到篇首</a></footer>
+</main><footer><span>医学统计摆渡者 · 医学论文统计支持</span><a href="#top">回到篇首</a></footer>
 <script>
 const figureMenu = document.querySelector('.reader-menu');
 const figures = [...document.querySelectorAll('.reader-plate')];
@@ -174,23 +174,14 @@ figureMenu.parentElement.classList.add('interactive');
 restoreFigure();
 window.addEventListener('hashchange', restoreFigure);
 
-const surface = document.querySelector('.intro-landscape video');
+const surface = document.querySelector('.ferryman-art');
 const toggle = document.querySelector('.motion-toggle');
 const preference = matchMedia('(prefers-reduced-motion: reduce)');
 let motionEnabled = !preference.matches;
 let inView = false;
 function syncMotion() {
   toggle.textContent = motionEnabled ? '暂停动效' : '播放动效';
-  if (!motionEnabled || !inView || document.hidden) {
-    surface.pause();
-    return;
-  }
-  if (!surface.hasAttribute('src')) surface.src = surface.dataset.src;
-  surface.play().catch(error => {
-    if (error.name === 'AbortError') return;
-    motionEnabled = false;
-    toggle.textContent = '播放动效';
-  });
+  surface.style.animationPlayState = motionEnabled && inView && !document.hidden ? 'running' : 'paused';
 }
 toggle.addEventListener('click', () => {
   motionEnabled = !motionEnabled;
