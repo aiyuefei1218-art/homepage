@@ -172,3 +172,33 @@ body { width:min(1200px,90%); background:white }
 .lesson-text .lesson-result { background:#edf4f0; border-radius:12px; margin:5px 0 18px; padding:18px 22px }
 @media(max-width:850px) { .method-cards { grid-template-columns:repeat(2,minmax(0,1fr)) } }
 @media(max-width:560px) { .method-cards { grid-template-columns:1fr } .method-thumb img { height:160px } }
+
+/* The index presents one figure at reading size, beside its subject index. */
+.reader { display:grid; grid-template-columns:minmax(155px,195px) minmax(0,1fr); align-items:start; gap:clamp(25px,4.8vw,70px); scroll-margin:20px }
+.reader-menu { display:grid; align-items:start; gap:21px; border-right:1px solid #dce4e0; padding:4px 18px 6px 0 }
+.reader-menu h3 { margin:0 0 6px; color:#536a63; font-size:.81rem; font-weight:600; letter-spacing:.06em }
+.reader-menu a { display:block; padding:7px 10px; border-radius:5px; color:#303c42; font-size:.96rem }
+.reader-menu a:hover,.reader-menu a:focus-visible { background:#f2f6f3 }
+.reader-menu a[aria-current] { background:#e9f2ed; color:#165647; font-weight:600 }
+.reader-page { min-width:0 }
+.reader-plate { margin:0 0 30px; scroll-margin:20px }
+.reader-plate[hidden],.reader-picker[hidden] { display:none }
+.reader-plate:last-child,.interactive .reader-plate { margin-bottom:0 }
+.reader-kind { color:#367061; font-size:.86rem; font-weight:600 }
+.reader-plate h3 { margin:6px 0 10px; font-size:clamp(1.4rem,2.4vw,2.1rem); line-height:1.32; letter-spacing:-.03em; text-wrap:balance }
+.reader-summary { line-height:1.7; color:#4b555a; max-width:45em }
+.reader-plate > a { display:block; margin:16px 0 10px; border:1px solid #e0e6e2; border-radius:6px; overflow:hidden; cursor:zoom-in }
+.reader-plate img { display:block; width:100%; height:auto }
+.reader-links { display:flex; gap:22px; font-size:.9rem; color:#245d52 }
+.reader-links a { padding:4px 0; text-decoration:underline; text-underline-offset:4px }
+.reader-picker { display:none }
+.method-library .method-thumb { padding:8px; background:white }
+.method-library .method-card { border-radius:8px }
+.method-library .method-copy p { margin:0 }
+@media(max-width:760px) {
+  .reader { grid-template-columns:1fr; gap:18px }
+  .reader-menu { border:0; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; padding:0 }
+  .interactive .reader-menu { display:none }
+  .interactive .reader-picker { display:flex; align-items:center; gap:12px; color:#475c56; font-size:.9rem }
+  .reader-picker select { flex:1; min-width:0; padding:9px 12px; font:inherit; color:#194f43; background:#f5f8f6; border:1px solid #cddad3; border-radius:6px }
+}

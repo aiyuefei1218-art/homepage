@@ -5,143 +5,158 @@
 <meta name="theme-color" content="#f6f6f2">
 <title>小跃 · 医学毕业论文统计图册</title>
 <meta name="description" content="给医学生的毕业论文统计图册。从研究设计、结局类型和随访方式出发，选择统计方法，阅读图表和临床研究案例。">
-<link rel="stylesheet" href="case-study.css?v=fig3"><link rel="stylesheet" href="atlas.css?v=forest13">
+<link rel="stylesheet" href="case-study.css?v=fig3"><link rel="stylesheet" href="atlas.css?v=reader14">
 </head>
 <body id="top">
 <header class="page-head"><a class="signature" href="#top">小跃<span>医学统计</span></a>
-<nav aria-label="主导航"><details class="atlas-directory">
-<summary>图册目录</summary>
-<div class="directory-panel">
-<div><h2>分布与关联</h2><a href="#focus-density">联合密度图</a><a href="#focus-points">趋势散点图</a><a href="#focus-rain">分组云雨图</a><a href="#figure-spline">限制性立方样条图</a></div>
-<div><h2>诊断与测量</h2><a href="#figure-roc">ROC 曲线</a><a href="#figure-agreement">测量一致性图</a></div>
-<div><h2>变化与结局</h2><a href="#figure-paired">配对差值图</a><a href="#figure-forest">回归森林图</a><a href="#figure-survival">生存曲线</a></div>
-</div></details><a href="#methods">方法</a><a href="project.html">案例</a></nav></header>
+<nav aria-label="主导航"><a href="#figures">读图</a><a href="#methods">方法案例</a><a href="project.html">项目</a></nav></header>
 <main>
 <section class="intro-atlas" id="about" aria-labelledby="atlas-title">
 <div class="intro-copy"><p class="kicker">小跃 · 医学生的毕业论文图册</p>
 <h1 id="atlas-title">医学统计图谱</h1>
 <p class="standfirst">从一个临床问题出发，读懂分布、差异与关联，<br>为毕业论文选对统计图。</p>
-<div class="jump"><a class="primary-link" href="#figures">浏览论文图册</a><a class="subtle-link" href="#methods">按问题找方法</a></div></div>
+<div class="jump"><a class="primary-link" href="#figures">浏览图册</a></div></div>
 <div class="intro-landscape">
 <video width="960" height="516" poster="atlas-landscape.png?v=atlas9" preload="none" loop muted playsinline aria-hidden="true" data-src="atlas-landscape.mp4?v=atlas9"></video>
 <button class="motion-toggle" type="button" hidden>暂停动效</button>
 </div>
 </section>
-<section class="focus-section" aria-labelledby="focus-title">
-<div class="focus-heading"><h2 id="focus-title">同一批数据，三种视角</h2>
-<div class="switcher" hidden aria-label="切换统计图" role="group">
-<button type="button" aria-controls="focus-density" aria-pressed="true">联合密度</button><button type="button" aria-controls="focus-points" aria-pressed="false">趋势拟合</button><button type="button" aria-controls="focus-rain" aria-pressed="false">分组分布</button>
-</div></div>
-<figure class="focus-panel" id="focus-density"><figcaption><p class="plot-kind">联合密度图</p><h3>观测最集中在哪里？</h3><p>90 条模拟记录构成这片等高线。颜色越深，附近的记录越密集；上方和右侧的轮廓分别展示腰围、甘油三酯各自的分布。</p><a class="subtle-link" href="atlas-density.png?v=atlas9">放大查看</a></figcaption><a class="plot-main" href="atlas-density.png?v=atlas9" aria-label="放大联合密度图"><img src="atlas-density.png?v=atlas9" alt="带边缘密度曲线的联合密度图，两指标的观测主区沿右上方向分布。"></a></figure>
-<figure class="focus-panel" id="focus-points"><figcaption><p class="plot-kind">带置信带的散点图</p><h3>两个指标一起变化吗？</h3><p>换回同一批记录的原始散点。拟合线概括线性趋势，阴影表示平均趋势的 95% 置信带。这组模拟数据的 Pearson 相关系数为 0.60。</p><a class="subtle-link" href="atlas-association.png?v=atlas9">放大查看</a></figcaption><a class="plot-main" href="atlas-association.png?v=atlas9" aria-label="放大带置信带的散点图"><img src="atlas-association.png?v=atlas9" alt="90 个模拟散点、线性拟合线和平均趋势的 95% 置信带。"></a></figure>
-<figure class="focus-panel" id="focus-rain"><figcaption><p class="plot-kind">云雨图</p><h3>分组以后，还能看到个体吗？</h3><p>按腰围将同一批记录等分为三组。半边小提琴表示平滑分布，散点保留每条记录；白点为中位数，粗线覆盖中间 50% 的观测。</p><a class="subtle-link" href="atlas-raincloud.png?v=atlas9">放大查看</a></figcaption><a class="plot-main" href="atlas-raincloud.png?v=atlas9" aria-label="放大云雨图"><img src="atlas-raincloud.png?v=atlas9" alt="三组半小提琴、个体散点和四分位距并排展示，各组均为 30 条虚构记录。"></a></figure>
-</section>
 <section class="gallery-section" id="figures" aria-labelledby="gallery-title">
-<header class="section-heading"><h2 id="gallery-title">统计图册</h2><p>模拟数据绘制 · 点击图像可放大</p></header>
-<nav class="gallery-jumps" aria-label="组合图导航"><a href="#figure-roc">诊断验证</a><a href="#figure-spline">剂量反应</a><a href="#figure-survival">生存分析</a><a href="#figure-forest">回归森林图</a></nav>
-<div class="gallery">
-<figure class="gallery-feature" id="figure-roc">
-<figcaption><div><span>ROC 与诊断验证</span><h3>同一评分，换一批人还准吗？</h3></div>
-<div><p>内部队列的 AUC 为 0.83，外部队列为 0.76。对照下排的评分分布，可以看到同一阈值下哪些人会被漏判。</p><div class="figure-links"><a href="method-roc.html">阅读案例</a><a href="atlas-roc.png?v=roc10">放大整图</a></div></div></figcaption>
+<header class="section-heading"><h2 id="gallery-title">统计图册</h2><p>模拟数据 · 点击配图可放大</p></header>
+<div class="reader">
+<nav class="reader-menu" aria-label="按研究问题选图"><div><h3>诊断与测量</h3><a href="#figure-agreement">测量一致性</a><a href="#figure-roc">ROC 诊断验证</a></div><div><h3>关联与结局</h3><a href="#figure-spline">限制性立方样条</a><a href="#figure-forest">回归森林图</a><a href="#figure-survival">生存曲线</a></div><div><h3>分布与差异</h3><a href="#focus-density">联合密度图</a><a href="#focus-points">趋势散点图</a><a href="#focus-rain">分组云雨图</a><a href="#figure-paired">配对差值图</a></div></nav>
+<label class="reader-picker" hidden>选择统计图<select></select></label>
+<div class="reader-page"><figure class="reader-plate" id="figure-agreement">
+<figcaption><p class="reader-kind">Bland–Altman 一致性图</p><h3>两台血压计的读数能差多少？</h3><p class="reader-summary">每个点代表同一人用两台血压计测得的一对读数。A 平均比 B 高 2.2 mmHg，80 对读数中有 4 对落在一致性界限之外。</p></figcaption>
+<a href="atlas-agreement.png?v=reader14" aria-label="放大血压计一致性图"><picture><source media="(max-width: 600px)" srcset="atlas-agreement-mobile.png?v=reader14" width="1166" height="1034"><img src="atlas-agreement.png?v=reader14" width="2244" height="1056" loading="lazy" alt="80 对模拟收缩压读数。A 减 B 的平均差为 +2.2 mmHg，上下 95% 一致性界限分别为 +11.1 和 −6.6 mmHg，4 对读数落在界限外。"></picture></a>
+<div class="reader-links"><a href="method-agreement.html">阅读案例</a><a href="atlas-agreement.png?v=reader14">放大整图</a></div>
+</figure>
+<figure class="reader-plate" id="figure-roc">
+<figcaption><p class="reader-kind">ROC 与诊断验证</p><h3>同一评分，换一批人还准吗？</h3><p class="reader-summary">内部队列的 AUC 为 0.83，外部队列为 0.76。对照下排的评分分布，可以看到同一阈值下哪些人会被漏判。</p></figcaption>
 <a href="atlas-roc.png?v=roc10" aria-label="放大 ROC 六面板验证图"><img src="atlas-roc.png?v=roc10" width="2280" height="1453" loading="lazy" alt="模拟验证结果。内部 200 人，AUC 0.83；外部 300 人，AUC 0.76。评分达到 1.0 判为阳性时，外部样本中有 76 人真阳性、44 人漏判、40 人误判为阳性、140 人真阴性。"></a>
+<div class="reader-links"><a href="method-roc.html">阅读案例</a><a href="atlas-roc.png?v=roc10">放大整图</a></div>
 </figure>
-<figure class="gallery-feature" id="figure-spline">
-<figcaption><div><span>限制性立方样条</span><h3>BMI 与结局之间，哪一段变化最快？</h3></div>
-<div><p>以 BMI 24 为参照，BMI 28 对应的 OR 为 1.54（95% CI 1.15–2.06）。对照样本分布，可看出曲线上哪些位置的观测较少。</p><div class="figure-links"><a href="method-spline.html">阅读案例</a><a href="atlas-spline.png?v=cases11">放大整图</a></div></div></figcaption>
+<figure class="reader-plate" id="figure-spline">
+<figcaption><p class="reader-kind">限制性立方样条</p><h3>BMI 与结局之间，哪一段变化最快？</h3><p class="reader-summary">以 BMI 24 为参照，BMI 28 对应的 OR 为 1.54（95% CI 1.15–2.06）。对照样本分布，可看出曲线上哪些位置的观测较少。</p></figcaption>
 <a href="atlas-spline.png?v=cases11" aria-label="放大限制性立方样条图"><img src="atlas-spline.png?v=cases11" width="2360" height="1310" loading="lazy" alt="1,200 人的模拟 BMI 分布、年龄调整的样条曲线和相对 BMI 24 的六个代表值。BMI 28 的 OR 为 1.54，95% CI 1.15～2.06。"></a>
+<div class="reader-links"><a href="method-spline.html">阅读案例</a><a href="atlas-spline.png?v=cases11">放大整图</a></div>
 </figure>
-<figure class="gallery-feature" id="figure-survival">
-<figcaption><div><span>Kaplan–Meier 生存分析</span><h3>随访到第 24 个月，还有多少人未发生事件？</h3></div>
-<div><p>第 24 个月，两组的估计无事件生存率为 47.9% 和 28.0%。此时仍在险的分别有 15 人和 10 人，读曲线尾部时可以同时对照置信区间。</p><div class="figure-links"><a href="method-survival.html">阅读案例</a><a href="atlas-survival.png?v=survival12">放大整图</a></div></div></figcaption>
-<a href="atlas-survival.png?v=survival12" aria-label="放大生存分析组合图"><picture><source media="(max-width: 600px)" srcset="atlas-survival-mobile.png?v=survival12" width="970" height="1760"><img src="atlas-survival.png?v=survival12" width="2552" height="1287" loading="lazy" alt="A、B 两组无事件生存曲线及逐点 95% 置信带，曲线下列出在险人数，另列第 6、12、24 个月的生存率和置信区间。"></picture></a>
-</figure>
-<figure class="gallery-feature" id="figure-forest">
-<figcaption><div><span>多因素 Logistic 回归</span><h3>调整其他因素后，哪些指标仍与结局相关？</h3></div>
-<div><p>沿同一行，从比较单位读到调整后 OR 和 95% 置信区间。年龄和收缩压的区间都在 1 的右侧，暴露状态的区间则跨过 1。</p><div class="figure-links"><a href="method-regression.html">阅读案例</a><a href="atlas-forest.png?v=forest13">放大整图</a></div></div></figcaption>
+<figure class="reader-plate" id="figure-forest">
+<figcaption><p class="reader-kind">多因素 Logistic 回归</p><h3>调整其他因素后，哪些指标仍与结局相关？</h3><p class="reader-summary">沿同一行，从比较单位读到调整后 OR 和 95% 置信区间。年龄和收缩压的区间都在 1 的右侧，暴露状态的区间则跨过 1。</p></figcaption>
 <a href="atlas-forest.png?v=forest13" aria-label="放大调整后优势比森林图"><picture><source media="(max-width: 600px)" srcset="atlas-forest-mobile.png?v=forest13" width="1166" height="979"><img src="atlas-forest.png?v=forest13" width="2420" height="979" loading="lazy" alt="480 人的模拟回归结果。年龄每增加 10 岁，调整后 OR 为 1.69（95% CI 1.36–2.10）。收缩压每增加 10 mmHg，OR 为 1.56（1.25–1.95）。暴露组相对未暴露组，OR 为 0.82（0.53–1.25）。"></picture></a>
+<div class="reader-links"><a href="method-regression.html">阅读案例</a><a href="atlas-forest.png?v=forest13">放大整图</a></div>
 </figure>
-<figure id="figure-agreement">
-<a href="atlas-agreement.png?v=atlas9" aria-label="放大Bland–Altman 一致性图"><img src="atlas-agreement.png?v=atlas9" width="1160" height="926" loading="lazy" alt="80 对模拟血压读数的均值与差值散点图。中央实线为平均差，上下虚线为一致性界限。"></a>
-<figcaption><span>Bland–Altman 一致性图</span><h3>两台血压计的读数能差多少？</h3><p>每个点是一对读数。A 平均比 B 高 2.2 mmHg，个体差值的估计一致性界限为 −6.6 至 +11.1 mmHg。</p><a href="method-agreement.html">查看一致性分析方法</a></figcaption>
+<figure class="reader-plate" id="figure-survival">
+<figcaption><p class="reader-kind">Kaplan–Meier 生存分析</p><h3>随访到第 24 个月，还有多少人未发生事件？</h3><p class="reader-summary">第 24 个月，两组的估计无事件生存率为 47.9% 和 28.0%。此时仍在险的分别有 15 人和 10 人，读曲线尾部时可以同时对照置信区间。</p></figcaption>
+<a href="atlas-survival.png?v=survival12" aria-label="放大生存分析组合图"><picture><source media="(max-width: 600px)" srcset="atlas-survival-mobile.png?v=survival12" width="970" height="1760"><img src="atlas-survival.png?v=survival12" width="2552" height="1287" loading="lazy" alt="A、B 两组无事件生存曲线及逐点 95% 置信带，曲线下列出在险人数，另列第 6、12、24 个月的生存率和置信区间。"></picture></a>
+<div class="reader-links"><a href="method-survival.html">阅读案例</a><a href="atlas-survival.png?v=survival12">放大整图</a></div>
 </figure>
-<figure id="figure-paired"><a href="atlas-paired.png?v=atlas9" aria-label="放大配对差值图"><img src="atlas-paired.png?v=atlas9" width="1160" height="926" alt="24 个点分别表示每人的随访减基线收缩压差值。平均差为 −7.4 mmHg，95% 置信区间为 −10.3 至 −4.6 mmHg。"></a><figcaption><span>配对差值图</span><h3>同一批人的血压变了吗？</h3><p>每个点代表一个人的血压变化，零线左侧表示随访时下降。上方曲线概括差值的分布，下方菱形和短线表示平均差及其 95% 置信区间。</p><a href="method-paired.html">查看配对分析方法</a></figcaption></figure>
+<figure class="reader-plate" id="focus-density">
+<figcaption><p class="reader-kind">联合密度图</p><h3>观测最集中在哪里？</h3><p class="reader-summary">90 条模拟记录构成这片等高线。颜色越深，附近的记录越密集；上方和右侧的轮廓分别展示腰围、甘油三酯各自的分布。</p></figcaption>
+<a class="plot-main" href="atlas-density.png?v=atlas9" aria-label="放大联合密度图"><img src="atlas-density.png?v=atlas9" alt="带边缘密度曲线的联合密度图，两指标的观测主区沿右上方向分布。"></a>
+<div class="reader-links"><a href="method-correlation.html">阅读案例</a><a href="atlas-density.png?v=atlas9">放大整图</a></div>
+</figure>
+<figure class="reader-plate" id="focus-points">
+<figcaption><p class="reader-kind">带置信带的散点图</p><h3>两个指标一起变化吗？</h3><p class="reader-summary">每个点代表一人的腰围与甘油三酯读数。拟合线概括线性趋势，阴影表示平均趋势的 95% 置信带。这组模拟数据的 Pearson 相关系数为 0.60。</p></figcaption>
+<a class="plot-main" href="atlas-association.png?v=atlas9" aria-label="放大带置信带的散点图"><img src="atlas-association.png?v=atlas9" alt="90 个模拟散点、线性拟合线和平均趋势的 95% 置信带。"></a>
+<div class="reader-links"><a href="method-correlation.html">阅读案例</a><a href="atlas-association.png?v=atlas9">放大整图</a></div>
+</figure>
+<figure class="reader-plate" id="focus-rain">
+<figcaption><p class="reader-kind">云雨图</p><h3>分组以后，还能看到个体吗？</h3><p class="reader-summary">把 90 条模拟记录按腰围等分为三组。半边小提琴表示平滑分布，散点保留每条记录；白点为中位数，粗线覆盖中间 50% 的观测。</p></figcaption>
+<a class="plot-main" href="atlas-raincloud.png?v=atlas9" aria-label="放大云雨图"><img src="atlas-raincloud.png?v=atlas9" alt="三组半小提琴、个体散点和四分位距并排展示，各组均为 30 条虚构记录。"></a>
+<div class="reader-links"><a href="atlas-raincloud.png?v=atlas9">放大整图</a></div>
+</figure>
+<figure class="reader-plate" id="figure-paired">
+<figcaption><p class="reader-kind">配对差值图</p><h3>同一批人的血压变了吗？</h3><p class="reader-summary">每个点代表一个人的血压变化，零线左侧表示随访时下降。上方曲线概括差值的分布，下方菱形和短线表示平均差及其 95% 置信区间。</p></figcaption>
+<a href="atlas-paired.png?v=atlas9" aria-label="放大配对差值图"><img src="atlas-paired.png?v=atlas9" width="1160" height="926" alt="24 个点分别表示每人的随访减基线收缩压差值。平均差为 −7.4 mmHg，95% 置信区间为 −10.3 至 −4.6 mmHg。"></a>
+<div class="reader-links"><a href="method-paired.html">阅读案例</a><a href="atlas-paired.png?v=atlas9">放大整图</a></div>
+</figure></div>
 </div></section>
 <section class="gallery-section method-library" id="methods" aria-labelledby="methods-title">
 <header class="section-heading"><h2 id="methods-title">统计方法案例</h2><p>9 个模拟研究 · 按研究问题选读</p></header>
 <div class="method-cards">
 <article class="method-card" id="method-spline"><a href="method-spline.html">
 <div class="method-thumb"><img loading="lazy" src="atlas-spline.png?v=cases11" alt=""></div>
-<div class="method-copy"><span class="method-name">限制性立方样条</span><h3>BMI 升高时，结局的优势怎样变化？</h3><p>用 1,200 人的 BMI 和二分类结局，比较曲线上六个代表值。</p><span class="read-case">阅读案例 <span aria-hidden="true">↗</span></span></div></a></article>
+<div class="method-copy"><span class="method-name">限制性立方样条</span><h3>BMI 升高时，结局的优势怎样变化？</h3><p>用 1,200 人的 BMI 和二分类结局，比较曲线上六个代表值。</p></div></a></article>
 <article class="method-card" id="method-roc"><a href="method-roc.html">
 <div class="method-thumb"><img loading="lazy" src="atlas-roc.png?v=roc10" alt=""></div>
-<div class="method-copy"><span class="method-name">ROC 与诊断验证</span><h3>同一项评分，换个队列还准吗？</h3><p>在内部和外部两个模拟队列中，用同一阈值核对漏判和误判。</p><span class="read-case">阅读案例 <span aria-hidden="true">↗</span></span></div></a></article>
+<div class="method-copy"><span class="method-name">ROC 与诊断验证</span><h3>同一项评分，换个队列还准吗？</h3><p>在内部和外部两个模拟队列中，用同一阈值核对漏判和误判。</p></div></a></article>
 <article class="method-card" id="method-agreement"><a href="method-agreement.html">
-<div class="method-thumb"><img loading="lazy" src="atlas-agreement.png?v=atlas9" alt=""></div>
-<div class="method-copy"><span class="method-name">Bland–Altman 一致性分析</span><h3>两台血压计的读数相差多少？</h3><p>对同一个人测量两次，把仪器间的差值与平均读数对应起来。</p><span class="read-case">阅读案例 <span aria-hidden="true">↗</span></span></div></a></article>
+<div class="method-thumb"><img loading="lazy" src="atlas-agreement.png?v=reader14" alt=""></div>
+<div class="method-copy"><span class="method-name">Bland–Altman 一致性分析</span><h3>两台血压计的读数相差多少？</h3><p>对同一个人测量两次，把仪器间的差值与平均读数对应起来。</p></div></a></article>
 <article class="method-card" id="groups"><a href="method-welch.html">
 <div class="method-thumb"><img loading="lazy" src="case-welch.png" alt=""></div>
-<div class="method-copy"><span class="method-name">独立样本 Welch t 检验</span><h3>两组受试者的平均收缩压差多少？</h3><p>A 组 32 人、B 组 40 人，分别估计组内变异和组间均值差。</p><span class="read-case">阅读案例 <span aria-hidden="true">↗</span></span></div></a></article>
+<div class="method-copy"><span class="method-name">独立样本 Welch t 检验</span><h3>两组受试者的平均收缩压差多少？</h3><p>A 组 32 人、B 组 40 人，分别估计组内变异和组间均值差。</p></div></a></article>
 <article class="method-card" id="paired"><a href="method-paired.html">
 <div class="method-thumb"><img loading="lazy" src="atlas-paired.png?v=atlas9" alt=""></div>
-<div class="method-copy"><span class="method-name">配对分析</span><h3>随访时，每个人的血压变了多少？</h3><p>把 24 人的基线和随访读数配对，阅读个体变化和平均差。</p><span class="read-case">阅读案例 <span aria-hidden="true">↗</span></span></div></a></article>
+<div class="method-copy"><span class="method-name">配对分析</span><h3>随访时，每个人的血压变了多少？</h3><p>把 24 人的基线和随访读数配对，阅读个体变化和平均差。</p></div></a></article>
 <article class="method-card" id="proportions"><a href="method-proportions.html">
 <div class="method-thumb"><img loading="lazy" src="case-proportions.png" alt=""></div>
-<div class="method-copy"><span class="method-name">列联表与 Fisher 精确检验</span><h3>两组的中重度肠损伤比例差多少？</h3><p>从每组 20 人的病理分级出发，保留人数和分母再比较比例。</p><span class="read-case">阅读案例 <span aria-hidden="true">↗</span></span></div></a></article>
+<div class="method-copy"><span class="method-name">列联表与 Fisher 精确检验</span><h3>两组的中重度肠损伤比例差多少？</h3><p>从每组 20 人的病理分级出发，保留人数和分母再比较比例。</p></div></a></article>
 <article class="method-card" id="association"><a href="method-correlation.html">
 <div class="method-thumb"><img loading="lazy" src="atlas-association.png?v=atlas9" alt=""></div>
-<div class="method-copy"><span class="method-name">Pearson / Spearman 相关</span><h3>腰围和甘油三酯一起变化吗？</h3><p>在 90 条模拟记录中，从散点的方向、形状和分散程度读关联。</p><span class="read-case">阅读案例 <span aria-hidden="true">↗</span></span></div></a></article>
+<div class="method-copy"><span class="method-name">Pearson / Spearman 相关</span><h3>腰围和甘油三酯一起变化吗？</h3><p>在 90 条模拟记录中，从散点的方向、形状和分散程度读关联。</p></div></a></article>
 <article class="method-card" id="regression"><a href="method-regression.html">
 <div class="method-thumb"><img loading="lazy" src="atlas-forest.png?v=forest13" alt=""></div>
-<div class="method-copy"><span class="method-name">多因素 Logistic 回归</span><h3>调整其他因素后，哪些指标仍与结局相关？</h3><p>从同一个模型中读取年龄、收缩压和暴露状态的调整后 OR。</p><span class="read-case">阅读案例 <span aria-hidden="true">↗</span></span></div></a></article>
+<div class="method-copy"><span class="method-name">多因素 Logistic 回归</span><h3>调整其他因素后，哪些指标仍与结局相关？</h3><p>从同一个模型中读取年龄、收缩压和暴露状态的调整后 OR。</p></div></a></article>
 <article class="method-card" id="survival"><a href="method-survival.html">
 <div class="method-thumb"><img loading="lazy" src="atlas-survival.png?v=survival12" alt=""></div>
-<div class="method-copy"><span class="method-name">Kaplan–Meier 生存分析</span><h3>随访时间不同，怎样比较无事件概率？</h3><p>比较两组各 70 人在第 6、12、24 个月的无事件生存率。</p><span class="read-case">阅读案例 <span aria-hidden="true">↗</span></span></div></a></article>
+<div class="method-copy"><span class="method-name">Kaplan–Meier 生存分析</span><h3>随访时间不同，怎样比较无事件概率？</h3><p>比较两组各 70 人在第 6、12、24 个月的无事件生存率。</p></div></a></article>
 </div></section>
 <section class="case-link" id="works"><a href="project.html" aria-label="阅读慢性肾脏病与胃肠黏膜损伤项目案例"><img loading="lazy" src="slides-cover.jpg" alt="载玻片静物概念配图"></a><div><p class="kicker">完整案例</p><h2>慢性肾脏病与胃肠黏膜损伤</h2><p class="standfirst">从病理分级到 eGFR，沿着一个临床问题，看指标定义、统计图表和论文结果怎样对应起来。</p><a class="text-link" href="project.html">阅读项目案例</a></div></section>
 </main><footer><span>小跃 · 医学毕业论文统计图册</span><a href="#top">回到篇首</a></footer>
 <script>
-const switcher = document.querySelector('.switcher');
-const modes = [...switcher.querySelectorAll('button')];
-function selectPlot(active) {
-  for (const mode of modes) {
-    const selected = mode === active;
-    mode.setAttribute('aria-pressed', String(selected));
-    document.getElementById(mode.getAttribute('aria-controls')).hidden = !selected;
-  }
-}
-for (const mode of modes) mode.addEventListener('click', () => selectPlot(mode));
-selectPlot(modes[0]);
-switcher.hidden = false;
+const figureMenu = document.querySelector('.reader-menu');
+const figures = [...document.querySelectorAll('.reader-plate')];
+const figureLinks = [...figureMenu.querySelectorAll('a')];
+const picker = document.querySelector('.reader-picker');
+const selectFigure = picker.querySelector('select');
 
-const directory = document.querySelector('.atlas-directory');
-function revealTarget(hash) {
-  const target = document.getElementById(hash.slice(1));
-  if (!target) return;
-  const mode = modes.find(button => button.getAttribute('aria-controls') === target.id);
-  if (mode) selectPlot(mode);
-  if (target instanceof HTMLDetailsElement) target.open = true;
-  if (mode || target instanceof HTMLDetailsElement) target.scrollIntoView();
-}
-revealTarget(location.hash);
-window.addEventListener('hashchange', () => revealTarget(location.hash));
-directory.addEventListener('click', event => {
-  const link = event.target.closest('a');
-  if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  directory.open = false;
-  revealTarget(link.hash);
-  const target = document.getElementById(link.hash.slice(1));
-  target.tabIndex = -1;
-  target.focus({preventScroll:true});
-});
-document.addEventListener('click', event => {
-  if (!directory.contains(event.target)) directory.open = false;
-});
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && directory.open) {
-    directory.open = false;
-    directory.querySelector('summary').focus();
+for (const group of figureMenu.children) {
+  const options = document.createElement('optgroup');
+  options.label = group.querySelector('h3').textContent;
+  for (const link of group.querySelectorAll('a')) {
+    options.append(new Option(link.textContent, link.hash.slice(1)));
   }
+  selectFigure.append(options);
+}
+
+function showFigure(id) {
+  for (const figure of figures) figure.hidden = figure.id !== id;
+  for (const link of figureLinks) {
+    if (link.hash === '#' + id) link.setAttribute('aria-current', 'true');
+    else link.removeAttribute('aria-current');
+  }
+  selectFigure.value = id;
+}
+
+function selectAndBookmark(id) {
+  showFigure(id);
+  if (location.hash !== '#' + id) history.pushState(null, '', '#' + id);
+}
+
+function restoreFigure() {
+  const target = figures.find(figure => '#' + figure.id === location.hash);
+  if (target) {
+    showFigure(target.id);
+    document.querySelector('.reader').scrollIntoView({block:'start'});
+  } else if (!location.hash || location.hash === '#figures') {
+    showFigure(figures[0].id);
+  }
+}
+
+figureMenu.addEventListener('click', event => {
+  const link = event.target.closest('a');
+  if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  selectAndBookmark(link.hash.slice(1));
 });
+selectFigure.addEventListener('change', () => selectAndBookmark(selectFigure.value));
+showFigure(figures[0].id);
+picker.hidden = false;
+figureMenu.parentElement.classList.add('interactive');
+restoreFigure();
+window.addEventListener('hashchange', restoreFigure);
 
 const surface = document.querySelector('.intro-landscape video');
 const toggle = document.querySelector('.motion-toggle');
