@@ -226,3 +226,7 @@ body { width:min(1200px,90%); background:white }
   .workflow-steps li:not(:last-child) h3::after { content:'↓' }
   .workflow-steps img { max-height:320px; object-fit:contain }
 }
+
+.intro-landscape:has(.evidence-caption) { margin:0; padding:0 0 30px; background:white }
+.evidence-caption { position:relative; background:white; padding:8px 6%; border-top:1px solid #dae5df; color:#425752; line-height:1.65; font-size:.9rem }
+.evidence-caption a { color:#265851; margin-inline-start:.45em; text-decoration:underline; text-underline-offset:3px }
