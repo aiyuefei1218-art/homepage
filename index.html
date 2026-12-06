@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#f6f6f2">
 <title>小跃 · 医学毕业论文统计图册</title>
 <meta name="description" content="给医学生的毕业论文统计图册。从研究设计、结局类型和随访方式出发，选择统计方法，阅读图表和临床研究案例。">
-<link rel="stylesheet" href="case-study.css?v=fig3"><link rel="stylesheet" href="atlas.css?v=survival12">
+<link rel="stylesheet" href="case-study.css?v=fig3"><link rel="stylesheet" href="atlas.css?v=forest13">
 </head>
 <body id="top">
 <header class="page-head"><a class="signature" href="#top">小跃<span>医学统计</span></a>
@@ -38,7 +38,7 @@
 </section>
 <section class="gallery-section" id="figures" aria-labelledby="gallery-title">
 <header class="section-heading"><h2 id="gallery-title">统计图册</h2><p>模拟数据绘制 · 点击图像可放大</p></header>
-<nav class="gallery-jumps" aria-label="组合图导航"><a href="#figure-roc">诊断验证</a><a href="#figure-spline">剂量反应</a><a href="#figure-survival">生存分析</a></nav>
+<nav class="gallery-jumps" aria-label="组合图导航"><a href="#figure-roc">诊断验证</a><a href="#figure-spline">剂量反应</a><a href="#figure-survival">生存分析</a><a href="#figure-forest">回归森林图</a></nav>
 <div class="gallery">
 <figure class="gallery-feature" id="figure-roc">
 <figcaption><div><span>ROC 与诊断验证</span><h3>同一评分，换一批人还准吗？</h3></div>
@@ -55,12 +55,16 @@
 <div><p>第 24 个月，两组的估计无事件生存率为 47.9% 和 28.0%。此时仍在险的分别有 15 人和 10 人，读曲线尾部时可以同时对照置信区间。</p><div class="figure-links"><a href="method-survival.html">阅读案例</a><a href="atlas-survival.png?v=survival12">放大整图</a></div></div></figcaption>
 <a href="atlas-survival.png?v=survival12" aria-label="放大生存分析组合图"><picture><source media="(max-width: 600px)" srcset="atlas-survival-mobile.png?v=survival12" width="970" height="1760"><img src="atlas-survival.png?v=survival12" width="2552" height="1287" loading="lazy" alt="A、B 两组无事件生存曲线及逐点 95% 置信带，曲线下列出在险人数，另列第 6、12、24 个月的生存率和置信区间。"></picture></a>
 </figure>
+<figure class="gallery-feature" id="figure-forest">
+<figcaption><div><span>多因素 Logistic 回归</span><h3>调整其他因素后，哪些指标仍与结局相关？</h3></div>
+<div><p>沿同一行，从比较单位读到调整后 OR 和 95% 置信区间。年龄和收缩压的区间都在 1 的右侧，暴露状态的区间则跨过 1。</p><div class="figure-links"><a href="method-regression.html">阅读案例</a><a href="atlas-forest.png?v=forest13">放大整图</a></div></div></figcaption>
+<a href="atlas-forest.png?v=forest13" aria-label="放大调整后优势比森林图"><picture><source media="(max-width: 600px)" srcset="atlas-forest-mobile.png?v=forest13" width="1166" height="979"><img src="atlas-forest.png?v=forest13" width="2420" height="979" loading="lazy" alt="480 人的模拟回归结果。年龄每增加 10 岁，调整后 OR 为 1.69（95% CI 1.36–2.10）。收缩压每增加 10 mmHg，OR 为 1.56（1.25–1.95）。暴露组相对未暴露组，OR 为 0.82（0.53–1.25）。"></picture></a>
+</figure>
 <figure id="figure-agreement">
 <a href="atlas-agreement.png?v=atlas9" aria-label="放大Bland–Altman 一致性图"><img src="atlas-agreement.png?v=atlas9" width="1160" height="926" loading="lazy" alt="80 对模拟血压读数的均值与差值散点图。中央实线为平均差，上下虚线为一致性界限。"></a>
 <figcaption><span>Bland–Altman 一致性图</span><h3>两台血压计的读数能差多少？</h3><p>每个点是一对读数。A 平均比 B 高 2.2 mmHg，个体差值的估计一致性界限为 −6.6 至 +11.1 mmHg。</p><a href="method-agreement.html">查看一致性分析方法</a></figcaption>
 </figure>
 <figure id="figure-paired"><a href="atlas-paired.png?v=atlas9" aria-label="放大配对差值图"><img src="atlas-paired.png?v=atlas9" width="1160" height="926" alt="24 个点分别表示每人的随访减基线收缩压差值。平均差为 −7.4 mmHg，95% 置信区间为 −10.3 至 −4.6 mmHg。"></a><figcaption><span>配对差值图</span><h3>同一批人的血压变了吗？</h3><p>每个点代表一个人的血压变化，零线左侧表示随访时下降。上方曲线概括差值的分布，下方菱形和短线表示平均差及其 95% 置信区间。</p><a href="method-paired.html">查看配对分析方法</a></figcaption></figure>
-<figure id="figure-forest"><a href="atlas-forest.png?v=atlas9" aria-label="放大调整后优势比森林图"><img src="atlas-forest.png?v=atlas9" width="1160" height="800" alt="多因素 Logistic 回归森林图，用菱形标记三个调整后优势比，横线表示 95% 置信区间。"></a><figcaption><span>回归森林图</span><h3>哪些因素与结局有关？</h3><p>点是同一模型调整后的优势比（OR），横线是 95% 置信区间。读图时先确认单位和参照组，再看区间相对 1 的位置。</p><a href="method-regression.html">查看回归分析方法</a></figcaption></figure>
 </div></section>
 <section class="gallery-section method-library" id="methods" aria-labelledby="methods-title">
 <header class="section-heading"><h2 id="methods-title">统计方法案例</h2><p>9 个模拟研究 · 按研究问题选读</p></header>
@@ -87,7 +91,7 @@
 <div class="method-thumb"><img loading="lazy" src="atlas-association.png?v=atlas9" alt=""></div>
 <div class="method-copy"><span class="method-name">Pearson / Spearman 相关</span><h3>腰围和甘油三酯一起变化吗？</h3><p>在 90 条模拟记录中，从散点的方向、形状和分散程度读关联。</p><span class="read-case">阅读案例 <span aria-hidden="true">↗</span></span></div></a></article>
 <article class="method-card" id="regression"><a href="method-regression.html">
-<div class="method-thumb"><img loading="lazy" src="atlas-forest.png?v=atlas9" alt=""></div>
+<div class="method-thumb"><img loading="lazy" src="atlas-forest.png?v=forest13" alt=""></div>
 <div class="method-copy"><span class="method-name">多因素 Logistic 回归</span><h3>调整其他因素后，哪些指标仍与结局相关？</h3><p>从同一个模型中读取年龄、收缩压和暴露状态的调整后 OR。</p><span class="read-case">阅读案例 <span aria-hidden="true">↗</span></span></div></a></article>
 <article class="method-card" id="survival"><a href="method-survival.html">
 <div class="method-thumb"><img loading="lazy" src="atlas-survival.png?v=survival12" alt=""></div>

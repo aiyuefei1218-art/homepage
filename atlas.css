@@ -9,7 +9,7 @@
 .section-heading { display:flex; justify-content:space-between; gap:16px; align-items:baseline; margin-bottom:26px }
 .section-heading h2,.case-link h2 { font-size:clamp(1.8rem,3vw,2.7rem) }
 .section-heading p { color:var(--muted); font-size:.875rem }
-.gallery { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(15px,2vw,32px) }
+.gallery { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(15px,2vw,32px) }
 .gallery figure > a { border:1px solid #d7dedc; background:white }
 .gallery figcaption { padding:16px 0 0 }
 .gallery figcaption span { font-size:.875rem; color:#42646d }
@@ -127,7 +127,7 @@ body { width:min(1200px,90%); background:white }
   .directory-panel a { padding:6px 0 }
 }
 
-/* Full-width composite plates, followed by the three individual figures. */
+/* Full-width composite plates, followed by the two individual figures. */
 .gallery-jumps { display:flex; flex-wrap:wrap; gap:10px 24px; margin:-8px 0 28px; font-size:.93rem; color:#245c57 }
 .gallery-jumps a { padding:5px 0; border-bottom:1px solid #9cb8ae }
 .gallery .gallery-feature { grid-column:1/-1; display:block; scroll-margin:20px; padding-top:22px; border-top:1px solid var(--rule) }
