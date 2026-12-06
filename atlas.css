@@ -79,21 +79,31 @@ body { width:min(1200px,90%); background:white }
   .switcher button { padding:8px 11px }
 }
 
+/* An edge-to-edge cover, with the crew on the left and copy over the morning sky. */
+html:has(.intro-atlas) { container-type:inline-size }
 .intro-atlas {
-  display:grid; grid-template-columns:1fr 1.05fr; align-items:center;
-  gap:clamp(12px,2vw,36px); padding:clamp(38px,5vw,72px) 0;
-  text-align:left;
+  position:relative; isolation:isolate; overflow:hidden; display:grid;
+  grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);
+  align-items:center; min-height:clamp(420px,39vw,630px);
+  padding:clamp(40px,5vw,80px) max(5%,calc((100cqw - 1200px)/2));
+  margin-inline:calc(50% - 50cqw); background:#f4f0e5; text-align:left
 }
-.intro-copy { position:relative; z-index:1 }
-.intro-atlas .kicker { color:#405b78 }
-.intro-atlas h1 { color:#142f4d; font-size:clamp(2.8rem,5.5vw,5rem) }
-.intro-atlas .standfirst { margin-left:0 }
+.intro-copy { position:relative; z-index:1; grid-column:2; max-width:34rem; padding-left:clamp(8px,2vw,32px) }
+.intro-atlas .kicker { color:#334d56 }
+.intro-atlas h1 { color:#102e44 }
+.intro-atlas .standfirst { margin-left:0; color:#263f48 }
 .intro-atlas .jump { justify-content:flex-start }
-.intro-landscape { width:100%; height:auto; display:block }
+.intro-landscape { position:absolute; inset:0; margin:0; overflow:hidden }
+.intro-landscape::after {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(90deg,transparent 29%,rgba(250,247,235,.08) 42%,rgba(250,247,235,.88) 61%,rgba(251,248,238,.93) 100%)
+}
 .gallery { row-gap:clamp(32px,4vw,60px) }
 @media(max-width:760px) {
-  .intro-atlas { grid-template-columns:1fr; gap:4px; padding:32px 0 16px }
-  .intro-landscape { width:min(100%,430px); justify-self:center }
+  .intro-atlas { display:block; min-height:0; padding:32px 6% clamp(180px,49vw,345px) }
+  .intro-copy { padding:0; max-width:34rem }
+  .intro-landscape::after { background:linear-gradient(to bottom,#faf7ed 0%,rgba(250,247,237,.97) 32%,rgba(250,247,237,.84) 48%,rgba(250,247,237,.25) 65%,transparent 77%) }
+  .intro-landscape .ferryman-art { position:absolute; bottom:0; width:100%; height:auto; object-fit:contain; mask-image:linear-gradient(to bottom,transparent,#000 25%); transform-origin:center bottom }
 }
 
 .page-head { position:relative; z-index:2 }
@@ -113,14 +123,12 @@ body { width:min(1200px,90%); background:white }
 .directory-panel h2 { font:600 .82rem/1.4 var(--serif); color:#596779; margin:0 0 8px }
 .directory-panel a { display:block; padding:6px 0; line-height:1.45 }
 .directory-panel a:hover { color:#1b5285; text-decoration:underline; text-underline-offset:3px }
-.intro-landscape { position:relative }
-.intro-landscape { margin:0; overflow:hidden; border-radius:clamp(12px,2vw,24px) }
-.ferryman-art { width:100%; height:auto; display:block; animation:ferry-drift 17s ease-in-out infinite alternate paused }
+.ferryman-art { width:100%; height:100%; object-fit:cover; object-position:center 72%; display:block; animation:ferry-drift 17s ease-in-out infinite alternate paused }
 @keyframes ferry-drift { from { transform:scale(1) } to { transform:scale(1.025) } }
 .intro-atlas h1 { font-size:clamp(2.8rem,4.8vw,4.45rem); word-break:keep-all }
 .intro-atlas .kicker { letter-spacing:.025em }
 .motion-toggle {
-  position:absolute; bottom:0; right:2%; background:white; border:1px solid #d6dce8;
+  position:absolute; z-index:2; bottom:12px; right:max(16px,3%); background:white; border:1px solid #d6dce8;
   border-radius:18px; padding:5px 11px; color:#4a5c70; font:inherit; font-size:.75rem; cursor:pointer;
 }
 .motion-toggle:focus-visible { outline:2px solid #1b5285; outline-offset:2px }
