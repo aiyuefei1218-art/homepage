@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>调整其他因素后，哪些指标仍与结局相关？ · 小跃医学统计</title><meta name="description" content="从同一个模型中读取年龄、收缩压和暴露状态的调整后 OR。">
+<link rel="stylesheet" href="case-study.css?v=fig3"><link rel="stylesheet" href="atlas.css?v=cases11"></head>
+<body id="top"><header class="page-head"><a class="signature" href="index.html">小跃<span>医学统计</span></a><nav aria-label="主导航"><a href="index.html#figures">图册</a><a href="index.html#methods">方法案例</a></nav></header>
+<main class="lesson"><a class="back-index" href="index.html#regression">← 返回方法案例</a>
+<header class="lesson-head"><p class="kicker">多因素 Logistic 回归 · 模拟案例</p><h1>调整其他因素后，哪些指标仍与结局相关？</h1><p class="standfirst">从同一个模型中读取年龄、收缩压和暴露状态的调整后 OR。</p></header>
+<figure class="lesson-figure"><a href="atlas-forest.png?v=atlas9" aria-label="放大案例配图"><img src="atlas-forest.png?v=atlas9" alt="三个调整后优势比与对应的 95% 置信区间。"></a><figcaption><span>三个调整后优势比与对应的 95% 置信区间。</span><a href="atlas-forest.png?v=atlas9">放大整图</a></figcaption></figure>
+<div class="lesson-text"><section><h2>怎样读图</h2><p>森林图菱形表示 OR，横线表示 95% 置信区间，虚线位于 OR = 1。逐行核对单位，年龄效应按每 10 岁表示。</p></section><section><h2>分析方法</h2><p>连续结局可用线性回归估计调整后的均值差；二分类结局可用 Logistic 回归估计调整后 OR。根据研究设计选择协变量，检查模型形式和样本信息量。报告效应值、95% 置信区间、单位、参照组及调整了哪些因素。</p></section><section class="lesson-result"><h2>结果怎么写</h2><p>在 480 条模拟记录中，调整收缩压和暴露状态后，年龄每增加 10 岁的 OR 为 1.69（95% CI 1.36～2.10）。暴露组相对参照组的区间跨过 1。</p></section><p><a class="subtle-link" href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/glm.html">回归模型文档</a></p></div></main>
+<footer><span>小跃 · 医学毕业论文图册</span><a href="index.html#methods">全部方法案例</a></footer></body></html>

@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BMI 升高时，结局的优势怎样变化？ · 小跃医学统计</title><meta name="description" content="用 1,200 人的 BMI 和二分类结局，比较曲线上六个代表值。">
+<link rel="stylesheet" href="case-study.css?v=fig3"><link rel="stylesheet" href="atlas.css?v=cases11"></head>
+<body id="top"><header class="page-head"><a class="signature" href="index.html">小跃<span>医学统计</span></a><nav aria-label="主导航"><a href="index.html#figures">图册</a><a href="index.html#methods">方法案例</a></nav></header>
+<main class="lesson"><a class="back-index" href="index.html#method-spline">← 返回方法案例</a>
+<header class="lesson-head"><p class="kicker">限制性立方样条 · 模拟案例</p><h1>BMI 升高时，结局的优势怎样变化？</h1><p class="standfirst">用 1,200 人的 BMI 和二分类结局，比较曲线上六个代表值。</p></header>
+<figure class="lesson-figure"><a href="atlas-spline.png?v=cases11" aria-label="放大案例配图"><img src="atlas-spline.png?v=cases11" alt="直方图、年龄调整的样条曲线，以及相对 BMI 24 的六个 OR。"></a><figcaption><span>直方图、年龄调整的样条曲线，以及相对 BMI 24 的六个 OR。</span><a href="atlas-spline.png?v=cases11">放大整图</a></figcaption></figure>
+<div class="lesson-text"><section><h2>怎样读图</h2><p>先看 a 图样本集中在哪里，再在 b 图上找到相同 BMI，最后用 c 图核对 OR 和区间。直方图覆盖全体受试者，曲线展示 BMI 的中央 95% 范围。</p></section><section><h2>分析方法</h2><p>本例用 Logistic 回归拟合二分类结局，以样条表示 BMI，并调整年龄。四个结点位于 BMI 的第 5、35、65、95 百分位，以 24 kg/m² 为参照计算 OR 和逐点置信区间。读图时关注置信带在尾部有多宽；如需判断非线性，可用似然比检验比较协变量相同的线性模型与样条模型。</p></section><section class="lesson-result"><h2>结果怎么写</h2><p>1,200 条模拟记录中共有 273 例事件。调整年龄后，BMI 28 相对 BMI 24 的 OR 为 1.54（95% CI 1.15～2.06）；BMI 30 相对 BMI 24 的 OR 为 2.71（1.93～3.80）。这里的比较量是结局发生的优势。</p></section><p><a class="subtle-link" href="https://rdrr.io/cran/Hmisc/man/rcspline.eval.html">Hmisc 样条文档</a></p></div></main>
+<footer><span>小跃 · 医学毕业论文图册</span><a href="index.html#methods">全部方法案例</a></footer></body></html>

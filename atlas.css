@@ -128,8 +128,36 @@ body { width:min(1200px,90%); background:white }
 }
 
 /* Keep the six validation panels legible at the gallery's normal reading size. */
-.gallery #figure-roc { grid-column:1 / -1; display:grid; grid-template-columns:minmax(0,2.5fr) minmax(200px,1fr); align-items:center; gap:clamp(18px,3vw,42px) }
-.gallery #figure-roc figcaption { padding:0 }
+.gallery :is(#figure-roc, #figure-spline) { grid-column:1 / -1; display:grid; grid-template-columns:minmax(0,2.5fr) minmax(200px,1fr); align-items:center; gap:clamp(18px,3vw,42px) }
+.gallery :is(#figure-roc, #figure-spline) figcaption { padding:0 }
 @media(max-width:850px) {
-  .gallery #figure-roc { grid-template-columns:minmax(0,1fr); gap:14px }
+  .gallery :is(#figure-roc, #figure-spline) { grid-template-columns:minmax(0,1fr); gap:14px }
 }
+
+.method-cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(16px,2vw,30px) }
+.method-card { border:1px solid #d9e1e2; border-radius:16px; overflow:hidden; scroll-margin:20px; background:white }
+.method-card > a { display:flex; flex-direction:column; height:100%; color:var(--ink) }
+.method-card:focus-within,.method-card:hover { border-color:#809baf }
+.method-thumb { padding:12px; background:#f4f7f7; border-bottom:1px solid #e6ebec }
+.method-thumb img { display:block; width:100%; height:clamp(128px,12vw,168px); object-fit:contain; background:white }
+.method-copy { flex:1; display:flex; flex-direction:column; align-items:flex-start; padding:18px 20px 16px }
+.method-name { color:#466d70; font-size:.83rem; font-weight:600 }
+.method-copy h3 { font-size:clamp(1.1rem,1.5vw,1.38rem); line-height:1.45; margin:8px 0 }
+.method-copy p { color:#556068; font-size:.94rem; line-height:1.7; margin:0 0 16px }
+.read-case,.back-index,.lesson-figure figcaption a { color:#195389; font-size:.9rem }
+.read-case { margin-top:auto }
+.lesson { max-width:920px; margin:0 auto; padding:28px 0 52px }
+.lesson-head { padding:30px 0 25px }
+.lesson-head h1 { font-size:clamp(1.95rem,4.3vw,3.45rem); margin:10px 0 13px }
+.lesson-head .standfirst { max-width:49em }
+.lesson-figure img { width:100%; max-height:650px; object-fit:contain; display:block }
+.lesson-figure > a { display:block; cursor:zoom-in; border:1px solid var(--rule); border-radius:16px; overflow:hidden }
+.lesson-figure figcaption { margin:9px 0 22px; display:flex; justify-content:space-between; gap:12px; color:#59656c; font-size:.86rem }
+.lesson-figure figcaption a { white-space:nowrap }
+.lesson-text { max-width:760px; margin:auto }
+.lesson-text section { padding:19px 0 }
+.lesson-text h2 { font-size:1.25rem; margin-bottom:8px }
+.lesson-text p { line-height:1.9; color:#42515d }
+.lesson-text .lesson-result { background:#edf4f0; border-radius:12px; margin:5px 0 18px; padding:18px 22px }
+@media(max-width:850px) { .method-cards { grid-template-columns:repeat(2,minmax(0,1fr)) } }
+@media(max-width:560px) { .method-cards { grid-template-columns:1fr } .method-thumb img { height:160px } }

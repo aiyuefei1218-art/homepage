@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>两组受试者的平均收缩压差多少？ · 小跃医学统计</title><meta name="description" content="A 组 32 人、B 组 40 人，分别估计组内变异和组间均值差。">
+<link rel="stylesheet" href="case-study.css?v=fig3"><link rel="stylesheet" href="atlas.css?v=cases11"></head>
+<body id="top"><header class="page-head"><a class="signature" href="index.html">小跃<span>医学统计</span></a><nav aria-label="主导航"><a href="index.html#figures">图册</a><a href="index.html#methods">方法案例</a></nav></header>
+<main class="lesson"><a class="back-index" href="index.html#groups">← 返回方法案例</a>
+<header class="lesson-head"><p class="kicker">独立样本 Welch t 检验 · 模拟案例</p><h1>两组受试者的平均收缩压差多少？</h1><p class="standfirst">A 组 32 人、B 组 40 人，分别估计组内变异和组间均值差。</p></header>
+<figure class="lesson-figure"><a href="case-welch.png" aria-label="放大案例配图"><img src="case-welch.png" alt="两组模拟收缩压的分布、个体观测与组均值。"></a><figcaption><span>两组模拟收缩压的分布、个体观测与组均值。</span><a href="case-welch.png">放大整图</a></figcaption></figure>
+<div class="lesson-text"><section><h2>怎样读图</h2><p>每个点是一名受试者，空心菱形是该组均值。B 组的读数更分散，按两组各自的方差计算均值差的标准误。</p></section><section><h2>分析方法</h2><p>例如比较两个独立组的平均收缩压。先看各组的分布、样本量和离群点；当均值能代表研究问题且均值的抽样分布近似正态时，可用 Welch t 检验，无需假设两组方差相等。列出各组人数、均值和标准差，并报告组间均值差及 95% 置信区间。</p></section><section class="lesson-result"><h2>结果怎么写</h2><p>A、B 两组的平均收缩压分别为 131.0 和 139.6 mmHg。按 B 减 A 计算，均值差为 8.7 mmHg（Welch 95% CI 3.6～13.8）。</p></section><p><a class="subtle-link" href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/t.test.html">R 方法文档</a></p></div></main>
+<footer><span>小跃 · 医学毕业论文图册</span><a href="index.html#methods">全部方法案例</a></footer></body></html>
