@@ -326,3 +326,16 @@ html:has(.intro-atlas) { container-type:inline-size }
   .roc-window { position:relative; aspect-ratio:320/260 }
   .roc-window img { position:absolute; width:300%; height:auto; max-height:none; max-width:none; top:var(--panel-top); left:var(--panel-left) }
 }
+
+#profile, #contact { min-width:0; scroll-margin-top:28px }
+.profile-head { display:flex; align-items:center; gap:clamp(16px,2vw,26px); margin-bottom:20px }
+.profile-head img { width:clamp(108px,10vw,138px); height:auto; border-radius:50% }
+.profile-head p { color:var(--sea); font-size:1rem; font-weight:500; margin-top:6px }
+#profile > a { display:inline-block; margin-top:18px }
+@media(max-width:560px) {
+  .nav-long { display:none }
+  .profile-head img { width:clamp(80px,24vw,108px) }
+  .profile-head p { font-size:clamp(.77rem,3.5vw,.93rem) }
+  .profile-head h2 { font-size:clamp(1.36rem,6.5vw,1.7rem) }
+  .profile-head { gap:14px; margin-bottom:14px }
+}
