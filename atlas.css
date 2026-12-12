@@ -328,14 +328,20 @@ html:has(.intro-atlas) { container-type:inline-size }
 }
 
 #profile, #contact { min-width:0; scroll-margin-top:28px }
-.profile-head { display:flex; align-items:center; gap:clamp(16px,2vw,26px); margin-bottom:20px }
-.profile-head img { width:clamp(108px,10vw,138px); height:auto; border-radius:50% }
-.profile-head p { color:var(--sea); font-size:1rem; font-weight:500; margin-top:6px }
+#profile { container-type:inline-size }
+.profile-head { display:grid; grid-template-columns:auto 1fr; align-items:center; gap:12px clamp(16px,2vw,26px); margin-bottom:20px }
+.profile-head img { grid-row:span 2; width:clamp(108px,10vw,138px); height:auto; border-radius:50% }
+.profile-facts { display:grid; grid-template-columns:max-content 1fr; gap:7px 18px; font-size:clamp(.9rem,1.2vw,1rem); line-height:1.5 }
+.profile-facts dt { display:flex; align-items:center; gap:8px; color:var(--sea); font-weight:500 }
+.profile-facts svg { width:1.2em; height:1.2em; fill:none; stroke:currentColor; stroke-width:1.65; stroke-linecap:round; stroke-linejoin:round }
+.profile-facts dd { margin:0; color:var(--ink) }
+@container (max-width:430px) {
+  .profile-head img { grid-row:auto; width:82px }
+  .profile-facts { grid-column:1 / -1; column-gap:14px }
+}
 #profile > a { display:inline-block; margin-top:18px }
 @media(max-width:560px) {
   .nav-long { display:none }
-  .profile-head img { width:clamp(80px,24vw,108px) }
-  .profile-head p { font-size:clamp(.77rem,3.5vw,.93rem) }
   .profile-head h2 { font-size:clamp(1.36rem,6.5vw,1.7rem) }
   .profile-head { gap:14px; margin-bottom:14px }
 }
