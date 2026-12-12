@@ -251,3 +251,78 @@ html:has(.intro-atlas) { container-type:inline-size }
 }
 
 .workflow-steps h3,.reader-plate h3,.method-copy h3 { font-family:var(--serif); font-weight:600; letter-spacing:.005em }
+
+/* Service homepage */
+:root { --ink:#163540; --muted:#465b64; --rule:#d1deda; --sea:#125d60 }
+.primary-link { background:var(--sea); font:inherit; border:0; cursor:pointer; line-height:1.5 }
+.primary-link:hover { background:#103f49 }
+.subtle-link, .read-case, .back-index, .lesson-figure figcaption a { color:#155157 }
+.intro-atlas .motto { font:600 clamp(1.25rem,1.85vw,1.6rem)/1.5 var(--serif); margin:14px 0 8px }
+.intro-atlas .standfirst { font-size:clamp(1rem,1.23vw,1.15rem); text-wrap:balance }
+.services, .showcases, .sample-feature, .conversation, .proofs { display:grid; gap:clamp(22px,3vw,46px) }
+.services, .featured, .sample-feature, .conversation { padding:clamp(34px,4vw,58px) 0 }
+.services { grid-template-columns:repeat(4,minmax(0,1fr)) }
+.services div + div { border-left:1px solid var(--rule); padding-left:clamp(20px,2.7vw,40px) }
+.services h2 { font-size:clamp(1.18rem,1.7vw,1.52rem); color:var(--sea) }
+.services p, .showcases p, .sample-feature p, .conversation p { color:var(--muted); font-size:1rem; line-height:1.78; margin-top:10px }
+.workflow-steps { margin-bottom:0 }
+.featured, .conversation { border-top:1px solid var(--rule) }
+.featured .section-heading, .sample-feature .jump { flex-direction:row; flex-wrap:wrap; align-items:center }
+.featured .subtle-link { font-size:.94rem }
+.showcases { grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(22px,2vw,32px) }
+.showcases small { color:var(--sea); display:block; margin-top:18px }
+.showcases h3 { font:600 clamp(1.17rem,1.5vw,1.42rem)/1.5 var(--serif); margin:6px 0 }
+.showcases a:hover h3 { text-decoration:underline; text-underline-offset:5px }
+.case-art { aspect-ratio:1.6; background:white; border:1px solid var(--rule); border-radius:10px; overflow:hidden; position:relative }
+.case-art img { display:block; width:100%; height:auto }
+.time-art img { position:absolute; width:83%; left:8.5%; top:-20%; clip-path:inset(8.5% 0 54% 0) }
+.roc-art img { position:absolute; width:238%; left:9%; top:-21%; clip-path:inset(10.2% 66% 49% 0) }
+.sample-feature { padding-inline:clamp(22px,4vw,60px); background:#eef5f1; border-radius:16px; grid-template-columns:1fr 1.1fr; align-items:center; margin-bottom:clamp(30px,4vw,54px) }
+.sample-feature h2, .conversation h2 { font-size:clamp(1.65rem,2.5vw,2.3rem) }
+.sample-feature .jump { justify-content:start; gap:12px 20px; font-size:.94rem }
+.proofs { grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px }
+.proofs img { width:100%; display:block; height:auto; box-shadow:0 4px 15px #153f4210; border:1px solid #d5e2dc }
+.conversation { grid-template-columns:1fr 1fr; gap:clamp(28px,7vw,102px) }
+.conversation label { display:block; font-size:.92rem; margin:14px 0 6px; font-weight:600 }
+.conversation textarea { font:inherit; display:block; width:100%; padding:10px 14px; line-height:1.7; background:#fbfcfb; border:1px solid #a5bdb7; border-radius:8px; color:var(--ink); resize:vertical }
+.copy-row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:14px; font-size:.93rem }
+.full-atlas h1 { font-size:clamp(2rem,3.6vw,3.3rem); margin:0; letter-spacing:0 }
+.full-atlas .gallery-section:first-child { border-top:0 }
+@media (max-width:850px) {
+  .services { grid-template-columns:1fr 1fr }
+  .services div + div { padding-left:0; border:0 }
+  .sample-feature, .conversation { grid-template-columns:1fr }
+  .proofs { max-width:500px; margin:auto }
+}
+@media (max-width:760px) {
+  .showcases { grid-template-columns:1fr }
+  .showcases a { display:grid; grid-template-columns:33% minmax(0,1fr); column-gap:16px; align-items:center }
+  .showcases small, .showcases h3 { margin:0 }
+  .showcases h3 { font-size:1.08rem }
+  .showcases p { display:none }
+  .case-art { grid-row:span 2 }
+  .workflow-steps li > a { width:min(100%,355px); justify-self:center }
+  .services p, .showcases p { font-size:.92rem }
+  .intro-atlas h1 { font-size:clamp(2.1rem,10.9vw,2.8rem) }
+  .intro-atlas .jump { gap:16px; font-size:.94rem }
+  .section-heading h2 { letter-spacing:0 }
+  .services { gap:22px }
+  .services p { margin-top:5px; line-height:1.65 }
+  .workflow-steps li > p {font-size:.94rem}
+  .workflow-output { font-size:.85rem }
+}
+@media(max-width:400px) {
+  .page-head nav { font-size:.8rem; gap:9px }
+  .page-head .signature { font-size:1rem }
+}
+@media(max-width:355px) {
+  .page-head { flex-direction:column; gap:3px }
+  .page-head nav { gap:20px }
+}
+.roc-switch { display:none }
+@media(max-width:760px) {
+  .roc-switch { display:flex; align-items:center; justify-content:space-between; margin:14px 0 9px; font-size:.9rem; color:var(--sea); gap:8px }
+  .roc-switch select { min-width:0; flex:1; font:inherit; padding:9px; color:var(--ink); background:white; border:1px solid #bcd1ca; border-radius:6px }
+  .roc-window { position:relative; aspect-ratio:320/260 }
+  .roc-window img { position:absolute; width:300%; height:auto; max-height:none; max-width:none; top:var(--panel-top); left:var(--panel-left) }
+}
