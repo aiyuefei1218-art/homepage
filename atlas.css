@@ -170,9 +170,10 @@ html:has(.intro-atlas) { container-type:inline-size }
 .read-case { margin-top:auto }
 .lesson { max-width:920px; margin:0 auto; padding:28px 0 52px }
 .lesson-head { padding:30px 0 25px }
-.lesson-head h1 { font-size:clamp(1.95rem,4.3vw,3.45rem); margin:10px 0 13px }
+.lesson-head h1 { font-size:clamp(1.8rem,4.3vw,3.45rem); margin:10px 0 13px; text-wrap:balance }
+.lesson-head h1 span { display:inline-block; max-width:100% }
 .lesson-head .standfirst { max-width:49em }
-.lesson-figure img { width:100%; max-height:650px; object-fit:contain; display:block }
+.lesson-figure img { width:100%; height:auto; max-height:650px; object-fit:contain; display:block }
 .lesson-figure > a { display:block; cursor:zoom-in; border:1px solid var(--rule); border-radius:16px; overflow:hidden }
 .lesson-figure figcaption { margin:9px 0 22px; display:flex; justify-content:space-between; gap:12px; color:#59656c; font-size:.86rem }
 .lesson-figure figcaption a { white-space:nowrap }
@@ -203,6 +204,15 @@ html:has(.intro-atlas) { container-type:inline-size }
 .reader-links { display:flex; gap:22px; font-size:.9rem; color:#245d52 }
 .reader-links a { padding:4px 0; text-decoration:underline; text-underline-offset:4px }
 .reader-picker { display:none }
+.spline-view span { display:block }
+.spline-view span + span { display:none }
+/* Reflow the two columns of the original 2360 × 1310 plate without scaling the text down. */
+@media(max-width:700px) {
+  .spline-view span { overflow:hidden; position:relative; aspect-ratio:470/362 }
+  .spline-view span + span { display:block; aspect-ratio:410/370; border-top:1px solid var(--rule) }
+  .spline-view span img { position:absolute; max-height:none; width:181%; top:-20%; left:0 }
+  .spline-view span + span img { width:207.4%; left:-111%; top:-19% }
+}
 .method-library .method-thumb { padding:8px; background:white }
 .method-library .method-card { border-radius:8px }
 .method-library .method-copy p { margin:0 }
@@ -285,6 +295,11 @@ html:has(.intro-atlas) { container-type:inline-size }
 .conversation { grid-template-columns:1fr 1fr; gap:clamp(28px,7vw,102px) }
 .conversation label { display:block; font-size:.92rem; margin:14px 0 6px; font-weight:600 }
 .conversation textarea { font:inherit; display:block; width:100%; padding:10px 14px; line-height:1.7; background:#fbfcfb; border:1px solid #a5bdb7; border-radius:8px; color:var(--ink); resize:vertical }
+#privacy { font-size:.86rem; line-height:1.6; color:var(--muted) }
+#copy-status { color:var(--sea) }
+.conversation textarea:focus-visible, button:focus-visible, select:focus-visible { outline:2px solid var(--sea); outline-offset:3px }
+.workflow + .conversation { align-items:start }
+.conversation p, .services p, .intro-atlas .standfirst, .sample-feature p { text-wrap:pretty }
 .copy-row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:14px; font-size:.93rem }
 .full-atlas h1 { font-size:clamp(2rem,3.6vw,3.3rem); margin:0; letter-spacing:0 }
 .full-atlas .gallery-section:first-child { border-top:0 }
@@ -298,7 +313,7 @@ html:has(.intro-atlas) { container-type:inline-size }
   .showcases { grid-template-columns:1fr }
   .showcases a { display:grid; grid-template-columns:33% minmax(0,1fr); column-gap:16px; align-items:center }
   .showcases small, .showcases h3 { margin:0 }
-  .showcases h3 { font-size:1.08rem }
+  .showcases h3 { font-size:1.08rem; text-wrap:balance }
   .showcases p { display:none }
   .case-art { grid-row:span 2 }
   .workflow-steps li > a { width:min(100%,355px); justify-self:center }
@@ -314,6 +329,15 @@ html:has(.intro-atlas) { container-type:inline-size }
 @media(max-width:400px) {
   .page-head nav { font-size:.8rem; gap:9px }
   .page-head .signature { font-size:1rem }
+}
+@media(max-width:560px) {
+  .lesson { padding-top:18px }
+  .lesson-head { padding:20px 0 }
+  .page-head nav a { display:inline-flex; align-items:center; min-height:36px }
+  .page-head .signature { min-height:36px }
+  .sample-feature { padding:24px 20px; margin-bottom:0 }
+  .sample-feature + .workflow { border-top:0 }
+  .services { row-gap:18px }
 }
 @media(max-width:355px) {
   .page-head { flex-direction:column; gap:3px }
