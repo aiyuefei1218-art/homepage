@@ -298,7 +298,7 @@ html:has(.intro-atlas) { container-type:inline-size }
 #privacy { font-size:.86rem; line-height:1.6; color:var(--muted) }
 #copy-status { color:var(--sea) }
 .conversation textarea:focus-visible, button:focus-visible, select:focus-visible { outline:2px solid var(--sea); outline-offset:3px }
-.workflow + .conversation { align-items:start }
+.timeline + .conversation { align-items:start }
 .conversation p, .services p, .intro-atlas .standfirst, .sample-feature p { text-wrap:pretty }
 .copy-row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:14px; font-size:.93rem }
 .full-atlas h1 { font-size:clamp(2rem,3.6vw,3.3rem); margin:0; letter-spacing:0 }
@@ -368,4 +368,46 @@ html:has(.intro-atlas) { container-type:inline-size }
   .nav-long { display:none }
   .profile-head h2 { font-size:clamp(1.36rem,6.5vw,1.7rem) }
   .profile-head { gap:14px; margin-bottom:14px }
+}
+
+/* Delivery dates are agreed for each project. */
+.timeline { padding:clamp(34px,4.5vw,60px) 0; border-top:1px solid var(--rule); scroll-margin-top:16px }
+.timeline h2 { font-size:clamp(1.8rem,3vw,2.7rem) }
+.timeline p { margin:9px 0 0; line-height:1.75; color:var(--muted); text-wrap:pretty }
+.milestones {
+  --gap:clamp(22px,3vw,42px);
+  --mark:40px;
+  display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:var(--gap);
+  list-style:none; margin:clamp(24px,3vw,38px) 0 0; padding:0;
+}
+.milestones li { position:relative }
+.milestones li:not(:last-child)::before {
+  content:""; position:absolute; top:calc(var(--mark) / 2);
+  left:calc(var(--mark) + 10px); right:calc(10px - var(--gap)); height:1px; background:#9dbdb7;
+}
+.milestones span {
+  display:grid; place-items:center; width:var(--mark); height:var(--mark);
+  border-radius:50%; border:1px solid #8bb3ab; background:#f0f7f4;
+  color:var(--sea); font:normal 1.12rem/1 Georgia,serif; font-variant-numeric:lining-nums tabular-nums;
+}
+.milestones h3 { margin:16px 0 0; font:600 clamp(1.2rem,1.7vw,1.5rem)/1.4 var(--serif) }
+.milestones p { font-size:.97rem }
+.milestones li:last-child span { background:var(--sea); border-color:var(--sea); color:white }
+.milestones li:last-child h3 { color:var(--sea) }
+@media(max-width:800px) {
+  .milestones { --mark:34px; --gap:24px; grid-template-columns:1fr }
+  .milestones li { padding-left:calc(var(--mark) + 15px) }
+  .milestones span { position:absolute; top:0; left:0; font-size:1rem }
+  .milestones li:not(:last-child)::before {
+    left:calc(var(--mark) / 2); top:calc(var(--mark) + 6px);
+    bottom:calc(6px - var(--gap)); width:1px; height:auto;
+  }
+  .milestones h3 { margin:0; line-height:var(--mark) }
+  .milestones p { margin-top:3px; font-size:.94rem }
+}
+@media(min-width:561px) and (max-width:760px) {
+  .page-head nav .nav-long { display:none }
+}
+@media(min-width:356px) and (max-width:420px) {
+  .page-head nav { gap:8px; font-size:.8rem }
 }
