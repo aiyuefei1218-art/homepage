@@ -15,11 +15,47 @@
   openAtlasBookmark();
   window.addEventListener('hashchange', openAtlasBookmark);
 </script>
-</head>
+<style>
+.introduction {display:grid;grid-template-columns: minmax(380px, .95fr) 1.35fr;align-items:center;gap:clamp(22px,4vw,64px);padding:clamp(28px,3.4vw,46px) 0}
+.introduction h2{font-size:clamp(1.5rem,2.3vw,2rem)}
+.profile-head{margin:0;column-gap:clamp(15px,1.6vw,24px)}
+.profile-head img {grid-row:span 2;width:clamp(88px,9vw,120px)}
+.profile-facts{grid-column:2;column-gap:12px;row-gap:6px}
+.services{padding:0 0 0 clamp(26px,4vw,56px);border-left:1px solid var(--rule);grid-template-columns:1fr 1fr;gap:19px 26px}
+.services div + div{border:none;padding:0}
+.services h2{font-size:1.12rem}
+.services p{line-height:1.6;margin:5px 0 0;font-size:.94rem}
+.service-details{display:none}
+.timeline-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:30px}
+.conversation label{margin-top:0}
+@media(max-width:980px){
+.introduction{grid-template-columns:1fr;gap:20px}
+.services{border:none;padding:0;grid-template-columns:repeat(4,1fr)}
+.profile-head {grid-template-columns:auto 1fr}
+}
+@media(max-width:700px){
+.introduction{gap:20px;padding:25px 0}
+.services{display:none}
+.service-details{display:block;color:var(--sea)}
+.service-details summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;border-top:1px solid #e1eae7;padding:15px 0 0;font-weight:500;font-size:clamp(.83rem,3.65vw,1rem)}
+.service-details summary::-webkit-details-marker{display:none}
+.service-details summary::after{content:'+';font:20px/1 Arial}
+.service-details[open] summary::after{content:'−'}
+.service-details .services{display:grid;grid-template-columns:1fr 1fr;margin:16px 0 0;gap:16px}
+.profile-head img{width:clamp(68px,21vw,92px)}
+.profile-head {gap:8px 15px}
+.profile-facts {font-size:clamp(.8rem,3.55vw,.93rem);column-gap:10px}
+.profile-facts dt{gap:5px}
+.profile-head h2{font-size:1.48rem}
+.featured{padding:28px 0}
+.conversation{gap:20px}
+}
+@media(max-width:360px){.profile-head{gap:8px 10px}.profile-facts{column-gap:6px}.profile-head img{width:62px}.profile-facts dt{gap:3px}}
+</style></head>
 <body id="top">
 <header class="page-head"><a class="signature" href="#top">医学统计摆渡者</a>
 <nav aria-label="主导航">
-  <a href="#services">服务</a><a href="#works">案例</a><a href="atlas.html"><span class="nav-long">统计</span>图谱</a><a href="#timeline" aria-label="交付时间线">交付<span class="nav-long">时间线</span></a><a href="#profile">关于<span class="nav-long">我</span></a><a href="#contact">咨询</a>
+  <a href="#profile">关于<span class="nav-long">我</span></a> <a href="#services">服务</a> <a href="#works">案例</a> <a href="#timeline" aria-label="交付时间线">交付<span class="nav-long">时间线</span></a> <a href="atlas.html"><span class="nav-long">统计</span>图谱</a> <a href="#contact">咨询</a>
 </nav></header>
 <main>
 <section class="intro-atlas" id="about" aria-labelledby="atlas-title">
@@ -27,21 +63,40 @@
     <p class="kicker">面向医学生与临床研究者</p>
     <h1 id="atlas-title">医学统计<wbr>摆渡者</h1>
     <p class="motto">从临床数据，到科研证据。</p>
-    <p class="standfirst">根据研究问题设计分析方案，提供论文图表、可复算脚本和结果解读。</p>
-    <div class="jump"><a class="primary-link" href="#works">查看研究案例</a><a class="subtle-link" href="#contact">如何咨询</a></div>
+    <p class="standfirst">我帮你确定分析方法，交付论文图表和可复算脚本，与你逐项核对研究结论。</p>
+    <div class="jump"><a class="primary-link" href="#works">查看研究案例</a><a class="subtle-link" href="#timeline">查看交付安排</a></div>
   </div>
 <figure class="intro-landscape">
 <img class="ferryman-art" src="ferry-horizon.webp" width="1536" height="1024" fetchpriority="high" alt="晨光映亮海面，摆渡者掌舵，与一位旅人乘木船穿过青蓝色的海浪。">
 <button class="motion-toggle" type="button" hidden>暂停动效</button>
 </figure>
 </section>
-<section class="services" id="services" aria-label="统计服务">
+<div class="introduction" id="services"><div id="profile">
+    <header class="profile-head">
+      <img src="yue-portrait.webp" width="544" height="544" loading="lazy" alt="跃的插画头像，戴细框眼镜，身后是晴朗的海面">
+      <h2>你好，我是跃</h2>
+      <dl class="profile-facts">
+        <dt><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5zM6 11v5.5q6 4.5 12 0V11M22 9v7"/></svg>学历</dt>
+        <dd>南京大学本硕</dd>
+        <dt><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6.5"/><path d="m8 14-2 7 6-3 6 3-2-7M10 9l1.5 1.5L14.5 7"/></svg>荣誉</dt>
+        <dd>本科国奖、研究生国奖</dd>
+        <dt><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3v18h18M7 17v-4m6 4v-6m6 6V8M6 9l5-4 4 1 5-4"/></svg>专业方向</dt>
+        <dd>大数据分析与决策</dd>
+      </dl>
+    </header>
+</div><section class="services" aria-label="统计服务">
   <div><h2>统计设计</h2><p>确定研究终点、分组和分析方案。</p></div>
-  <div><h2>数据分析</h2><p>核对缺失与异常值，建立模型，提供复算脚本。</p></div>
-  <div><h2>科研绘图</h2><p>整理三线表，绘制适合论文和答辩的统计图。</p></div>
-  <div><h2>结果解读</h2><p>解释效应量和置信区间，厘清研究结论的适用范围。</p></div>
+  <div><h2>数据分析</h2><p>核对数据，建立模型，提供复算脚本。</p></div>
+  <div><h2>科研绘图</h2><p>制作论文三线表和答辩用图。</p></div>
+  <div><h2>结果解读</h2><p>解释效应大小、置信区间与研究局限。</p></div>
 </section>
-<section class="featured" id="works" aria-labelledby="works-title">
+<details class="service-details"><summary>统计设计　数据分析　科研绘图　结果解读</summary><section class="services" aria-label="统计服务">
+  <div><h2>统计设计</h2><p>确定研究终点、分组和分析方案。</p></div>
+  <div><h2>数据分析</h2><p>核对数据，建立模型，提供复算脚本。</p></div>
+  <div><h2>科研绘图</h2><p>制作论文三线表和答辩用图。</p></div>
+  <div><h2>结果解读</h2><p>解释效应大小、置信区间与研究局限。</p></div>
+</section>
+</details></div><section class="featured" id="works" aria-labelledby="works-title">
   <header class="section-heading"><h2 id="works-title">精选研究案例</h2><a class="subtle-link" href="atlas.html#methods">全部方法案例 →</a></header>
   <div class="showcases">
     <a href="project.html">
@@ -60,31 +115,6 @@
       <p>把生存曲线与在险人数对齐，比较第 6、12 和 24 个月的估计值。</p>
     </a>
   </div>
-</section>
-<section class="sample-feature" id="deliverables" aria-labelledby="sample-heading">
-  <div>
-    <h2 id="sample-heading">论文交付样例</h2>
-    <p>第 1 页用分级表比较两组肠损伤比例。第 2 页展示纳入不同记录后，肠损伤与肾功能的相关性如何变化。两页均使用模拟数据。</p>
-    <div class="jump"><a class="primary-link" href="clinical-results-sample.pdf">阅读两页 PDF</a><a class="subtle-link" href="project.html#outputs">查看完整图表</a></div>
-  </div>
-  <div class="proofs">
-    <a href="clinical-results-sample.pdf#page=1"><img src="results-page-1.webp" width="742" height="1050" loading="lazy" alt="阅读样稿第一页，肠损伤分级图与明细表"></a>
-    <a href="clinical-results-sample.pdf#page=2"><img src="results-page-2.webp" width="742" height="1050" loading="lazy" alt="阅读样稿第二页，肾功能分析与结果解读"></a>
-  </div>
-</section>
-<section id="workflow" class="workflow" aria-labelledby="workflow-title">
-<header><h2 id="workflow-title">从研究问题到论文结论</h2><p>两台血压计能换着用吗？用 80 对模拟读数，看看每一步怎么做、能拿到什么。</p></header>
-<ol class="workflow-steps">
-<li><h3>数据分析</h3><p>把同一人在两台仪器上的读数配成一对。每个点代表一对读数，偏离虚线越远，两台设备的读数相差越大。</p>
-<a href="workflow-pairs.png" aria-label="放大数据分析配图"><img src="workflow-pairs.png" width="1000" height="670" loading="lazy" alt="80 对模拟收缩压读数的散点图，虚线表示 A 与 B 读数相等。"></a>
-<div class="workflow-output"><strong>交付</strong>变量说明、数据核对记录与描述性图表</div></li>
-<li><h3>统计推断</h3><p>逐对计算读数之差。A 平均比 B 高 2.2 mmHg，平均差的 95% 置信区间为 1.2 至 3.2 mmHg。</p>
-<a href="workflow-inference.png" aria-label="放大统计推断配图"><img src="workflow-inference.png" width="1000" height="670" loading="lazy" alt="配对差值的直方图，上方菱形及横线表示平均差和均值的 95% 置信区间。"></a>
-<div class="workflow-output"><strong>交付</strong>分析方法、效应估计与可复算脚本</div></li>
-<li><h3>结果解读</h3><p>个体差值的 95% 一致性界限为 −6.6 至 +11.1 mmHg，超出预设的 ±5 mmHg。这组数据不足以支持互换。</p>
-<a href="workflow-conclusion.png" aria-label="放大结果解读配图"><img src="workflow-conclusion.png" width="1000" height="670" loading="lazy" alt="个体差值的 95% 一致性界限为 −6.6 至 +11.1 mmHg，与示例设定的 −5 至 +5 mmHg 允许范围比较。"></a>
-<div class="workflow-output"><strong>交付</strong>可用于论文的结果解读与研究局限说明</div></li>
-</ol>
 </section>
 <section class="timeline" id="timeline" aria-labelledby="timeline-title">
   <header>
@@ -120,29 +150,36 @@
       <p>复核图表与正文中的数字，在盲审前交付终稿和可复算脚本。</p>
       <div class="payment">终稿交付前 · 尾款 <strong>30%</strong></div>
     </li>
-  </ol>
+  </ol><div class="timeline-foot"><a class="subtle-link" href="#deliverables">查看两页交付样例 ↓</a><a class="primary-link" href="#contact">如何咨询</a></div>
 </section>
-<section class="conversation" aria-label="关于我和首次咨询">
-  <div id="profile">
-    <header class="profile-head">
-      <img src="yue-portrait.webp" width="544" height="544" loading="lazy" alt="跃的插画头像，戴细框眼镜，身后是晴朗的海面">
-      <h2>你好，我是跃</h2>
-      <dl class="profile-facts">
-        <dt><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5zM6 11v5.5q6 4.5 12 0V11M22 9v7"/></svg>学历</dt>
-        <dd>南京大学本硕</dd>
-        <dt><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6.5"/><path d="m8 14-2 7 6-3 6 3-2-7M10 9l1.5 1.5L14.5 7"/></svg>荣誉</dt>
-        <dd>本科国奖、研究生国奖</dd>
-        <dt><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3v18h18M7 17v-4m6 4v-6m6 6V8M6 9l5-4 4 1 5-4"/></svg>专业方向</dt>
-        <dd>大数据分析与决策</dd>
-      </dl>
-    </header>
-    <p>我主要做诊断评价、随访分析和临床指标的关联分析。</p>
-    <p>开始前，我会和你确认研究问题、分组和主要结局。交付前，我会对照脚本，逐项核对图表和正文中的数字，再和你讨论结果能支持哪些结论。</p>
-    <a class="subtle-link" href="#deliverables">看看我的论文图表</a>
+<section class="sample-feature" id="deliverables" aria-labelledby="sample-heading">
+  <div>
+    <h2 id="sample-heading">论文交付样例</h2>
+    <p>第 1 页用分级表比较两组肠损伤比例。第 2 页展示纳入不同记录后，肠损伤与肾功能的相关性如何变化。两页均使用模拟数据。</p>
+    <div class="jump"><a class="primary-link" href="clinical-results-sample.pdf">阅读两页 PDF</a><a class="subtle-link" href="project.html#outputs">查看完整图表</a></div>
   </div>
-  <div id="contact"><h2>咨询研究方案</h2>
+  <div class="proofs">
+    <a href="clinical-results-sample.pdf#page=1"><img src="results-page-1.webp" width="742" height="1050" loading="lazy" alt="阅读样稿第一页，肠损伤分级图与明细表"></a>
+    <a href="clinical-results-sample.pdf#page=2"><img src="results-page-2.webp" width="742" height="1050" loading="lazy" alt="阅读样稿第二页，肾功能分析与结果解读"></a>
+  </div>
+</section>
+<section id="workflow" class="workflow" aria-labelledby="workflow-title">
+<header><h2 id="workflow-title">从研究问题到论文结论</h2><p>两台血压计能换着用吗？用 80 对模拟读数，看看每一步怎么做、能拿到什么。</p></header>
+<ol class="workflow-steps">
+<li><h3>数据分析</h3><p>把同一人在两台仪器上的读数配成一对。每个点代表一对读数，偏离虚线越远，两台设备的读数相差越大。</p>
+<a href="workflow-pairs.png" aria-label="放大数据分析配图"><img src="workflow-pairs.png" width="1000" height="670" loading="lazy" alt="80 对模拟收缩压读数的散点图，虚线表示 A 与 B 读数相等。"></a>
+<div class="workflow-output"><strong>交付</strong>变量说明、数据核对记录与描述性图表</div></li>
+<li><h3>统计推断</h3><p>逐对计算读数之差。A 平均比 B 高 2.2 mmHg，平均差的 95% 置信区间为 1.2 至 3.2 mmHg。</p>
+<a href="workflow-inference.png" aria-label="放大统计推断配图"><img src="workflow-inference.png" width="1000" height="670" loading="lazy" alt="配对差值的直方图，上方菱形及横线表示平均差和均值的 95% 置信区间。"></a>
+<div class="workflow-output"><strong>交付</strong>分析方法、效应估计与可复算脚本</div></li>
+<li><h3>结果解读</h3><p>个体差值的 95% 一致性界限为 −6.6 至 +11.1 mmHg，超出预设的 ±5 mmHg。这组数据不足以支持互换。</p>
+<a href="workflow-conclusion.png" aria-label="放大结果解读配图"><img src="workflow-conclusion.png" width="1000" height="670" loading="lazy" alt="个体差值的 95% 一致性界限为 −6.6 至 +11.1 mmHg，与示例设定的 −5 至 +5 mmHg 允许范围比较。"></a>
+<div class="workflow-output"><strong>交付</strong>可用于论文的结果解读与研究局限说明</div></li>
+</ol>
+</section>
+<section class="conversation" id="contact" aria-label="首次咨询">  <div><h2>咨询研究方案</h2>
     <p>目前仅通过介绍人联系。请填写并复制下方提纲，发给介绍人转交。收到后，我会和你确认分析范围和交付内容。</p>
-    <label for="brief">首次咨询提纲</label>
+  </div><div>    <label for="brief">首次咨询提纲</label>
     <textarea id="brief" rows="6" aria-describedby="privacy" spellcheck="false" autocomplete="off">你好，请帮我把以下问题转给跃。
 研究问题：
 研究设计和样本量：
@@ -156,6 +193,15 @@
 </main>
 <footer><span>医学统计摆渡者</span><a href="atlas.html">医学统计图谱</a><a href="#top">回到篇首 ↑</a></footer>
 <script>
+const serviceDetails = document.querySelector('.service-details');
+function showServices() {
+  if (matchMedia('(max-width:700px)').matches) serviceDetails.open = true;
+}
+document.querySelector('nav a[href="#services"]').addEventListener('click', showServices);
+if (location.hash === '#services') showServices();
+window.addEventListener('hashchange', () => {
+  if (location.hash === '#services') showServices();
+});
 const brief = document.getElementById('brief');
 const copyStatus = document.getElementById('copy-status');
 brief.addEventListener('input', () => { copyStatus.textContent = ''; });
