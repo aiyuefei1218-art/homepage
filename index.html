@@ -16,41 +16,68 @@
   window.addEventListener('hashchange', openAtlasBookmark);
 </script>
 <style>
-.introduction {display:grid;grid-template-columns: minmax(380px, .95fr) 1.35fr;align-items:center;gap:clamp(22px,4vw,64px);padding:clamp(28px,3.4vw,46px) 0}
-.introduction h2{font-size:clamp(1.5rem,2.3vw,2rem)}
-.profile-head{margin:0;column-gap:clamp(15px,1.6vw,24px)}
-.profile-head img {grid-row:span 2;width:clamp(88px,9vw,120px)}
-.profile-facts{grid-column:2;column-gap:12px;row-gap:6px}
-.services{padding:0 0 0 clamp(26px,4vw,56px);border-left:1px solid var(--rule);grid-template-columns:1fr 1fr;gap:19px 26px}
-.services div + div{border:none;padding:0}
-.services h2{font-size:1.12rem}
-.services p{line-height:1.6;margin:5px 0 0;font-size:.94rem}
-.service-details{display:none}
-.timeline-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:30px}
+.intro-atlas h1 {margin:0 0 20px;letter-spacing:.025em}
+.intro-atlas .standfirst {line-height:1.85;max-width:28em;text-wrap:pretty}
+#profile {display:grid;align-items:center;grid-template-columns:auto 1fr;column-gap:clamp(15px,1.7vw,26px)}
+#profile img {width:clamp(82px,8.2vw,112px);border-radius:50%;height:auto;grid-row:span 2}
+#profile dl {grid-column:2;column-gap:14px}
+.introduction {display:grid;grid-template-columns: minmax(374px,1fr) 1.44fr;align-items:center;gap:clamp(30px,5vw,75px);padding:clamp(30px,3.5vw,48px) 0}
+.introduction h2 {font-size:clamp(1.5rem,2.25vw,2rem)}
+.profile-facts {margin-top:14px;column-gap:18px}
+#services {padding-left:clamp(32px,5vw,72px);border-left:1px solid var(--rule);scroll-margin-top:28px}
+#services h2 {font-size:clamp(1.2rem,1.65vw,1.48rem);line-height:1.6}
+#services p {line-height:1.85;color:var(--muted);margin-top:10px;max-width:39em;text-wrap:pretty}
+.featured .section-heading{margin-bottom:22px}
+.case-picks{display:none}
+.plates {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,42px)}
+.plates a {display:flex;flex-direction:column;align-items:flex-start}
+.plates a:hover h3 {text-decoration:underline;text-underline-offset:5px}
+.plates small {font-size:.9rem;color:var(--sea)}
+.plates h3 {font:600 clamp(1.15rem,1.53vw,1.36rem)/1.55 var(--serif);margin:8px 0}
+.plates p {color:var(--muted);line-height:1.78;margin-bottom:15px;text-wrap:pretty}
+.plates .subtle-link {margin-top:auto}
+.plot-preview {width:100%;position:relative;overflow:hidden;aspect-ratio:1.39;margin:0 auto 18px;background:white}
+.plot-preview img {position:absolute;display:block;height:auto}
+.kidney img {width:194%;top:-20%;left:0;clip-path:inset(19% 49% 0 0)}
+.score img {width:298%;top:-37%;left:0;clip-path:inset(14% 67% 50% 0)}
+.follow img {width:100%;top:-31%;left:0;clip-path:inset(15% 0 54% 0)}
+.timeline-foot {display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:30px}
 .conversation label{margin-top:0}
-@media(max-width:980px){
-.introduction{grid-template-columns:1fr;gap:20px}
-.services{border:none;padding:0;grid-template-columns:repeat(4,1fr)}
-.profile-head {grid-template-columns:auto 1fr}
+@media(max-width:940px){
+.introduction {grid-template-columns: minmax(338px,1fr) 1fr;gap:26px}
+#services {padding-left:26px}
+.plates p,#services p {font-size:.94rem}
 }
-@media(max-width:700px){
-.introduction{gap:20px;padding:25px 0}
-.services{display:none}
-.service-details{display:block;color:var(--sea)}
-.service-details summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;border-top:1px solid #e1eae7;padding:15px 0 0;font-weight:500;font-size:clamp(.83rem,3.65vw,1rem)}
-.service-details summary::-webkit-details-marker{display:none}
-.service-details summary::after{content:'+';font:20px/1 Arial}
-.service-details[open] summary::after{content:'−'}
-.service-details .services{display:grid;grid-template-columns:1fr 1fr;margin:16px 0 0;gap:16px}
-.profile-head img{width:clamp(68px,21vw,92px)}
-.profile-head {gap:8px 15px}
-.profile-facts {font-size:clamp(.8rem,3.55vw,.93rem);column-gap:10px}
-.profile-facts dt{gap:5px}
-.profile-head h2{font-size:1.48rem}
-.featured{padding:28px 0}
+@media(max-width:760px){
+.intro-atlas {padding-top:28px}
+.intro-atlas h1 {margin-bottom:14px;letter-spacing:.01em}
+.intro-atlas .standfirst {line-height:1.68}
+.introduction {grid-template-columns:1fr;gap:20px;padding:26px 0}
+.profile-facts {font-size:clamp(.83rem,3.6vw,.94rem);row-gap:6px;margin-top:10px}
+#profile dl {column-gap:10px}
+#profile img {width:clamp(63px,20vw,88px)}
+#services {border:0;border-top:1px solid var(--rule);padding:18px 0 0}
+#services h2{font-size:1.1rem}
+#services p {margin-top:6px;line-height:1.7}
+.featured {padding:26px 0 32px}
+.featured .section-heading{margin-bottom:16px}
+.featured h2 {font-size:1.62rem}
+.plates {grid-template-columns:1fr;gap:32px}
+.plot-preview {max-width:410px;margin-bottom:12px}
+.plates h3 {margin:5px 0}
+.plates p {margin-bottom:10px}
+.enhanced .case-picks {display:flex;border-bottom:1px solid var(--rule);margin-bottom:18px}
+.case-picks button {flex:1;background:transparent;border:none;padding:10px 0;font:inherit;font-size:.95rem;color:var(--muted);cursor:pointer}
+.case-picks button[aria-pressed="true"]{color:var(--sea);font-weight:600;box-shadow:inset 0 -2px var(--sea)}
+.enhanced .plates a:not(.current){display:none}
 .conversation{gap:20px}
 }
-@media(max-width:360px){.profile-head{gap:8px 10px}.profile-facts{column-gap:6px}.profile-head img{width:62px}.profile-facts dt{gap:3px}}
+@media(max-width:360px){
+#profile dl{font-size:.8rem;column-gap:6px}
+#profile {column-gap:10px}
+#profile dt {gap:4px}
+.featured .subtle-link{font-size:.86rem}
+}
 </style></head>
 <body id="top">
 <header class="page-head"><a class="signature" href="#top">医学统计摆渡者</a>
@@ -60,10 +87,8 @@
 <main>
 <section class="intro-atlas" id="about" aria-labelledby="atlas-title">
   <div class="intro-copy">
-    <p class="kicker">面向医学生与临床研究者</p>
     <h1 id="atlas-title">医学统计<wbr>摆渡者</h1>
-    <p class="motto">从临床数据，到科研证据。</p>
-    <p class="standfirst">我帮你确定分析方法，交付论文图表和可复算脚本，与你逐项核对研究结论。</p>
+    <p class="standfirst">我为医学生和临床研究者做统计分析、绘制论文图表。希望答辩时，你能用自己的话讲清楚为什么这样分析，结果能说明什么。</p>
     <div class="jump"><a class="primary-link" href="#works">查看研究案例</a><a class="subtle-link" href="#timeline">查看交付安排</a></div>
   </div>
 <figure class="intro-landscape">
@@ -71,10 +96,10 @@
 <button class="motion-toggle" type="button" hidden>暂停动效</button>
 </figure>
 </section>
-<div class="introduction" id="services"><div id="profile">
-    <header class="profile-head">
+<div class="introduction">
+  <section id="profile" aria-labelledby="name">
       <img src="yue-portrait.webp" width="544" height="544" loading="lazy" alt="跃的插画头像，戴细框眼镜，身后是晴朗的海面">
-      <h2>你好，我是跃</h2>
+      <h2 id="name">你好，我是跃</h2>
       <dl class="profile-facts">
         <dt><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5zM6 11v5.5q6 4.5 12 0V11M22 9v7"/></svg>学历</dt>
         <dd>南京大学本硕</dd>
@@ -83,43 +108,50 @@
         <dt><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3v18h18M7 17v-4m6 4v-6m6 6V8M6 9l5-4 4 1 5-4"/></svg>专业方向</dt>
         <dd>大数据分析与决策</dd>
       </dl>
-    </header>
-</div><section class="services" aria-label="统计服务">
-  <div><h2>统计设计</h2><p>确定研究终点、分组和分析方案。</p></div>
-  <div><h2>数据分析</h2><p>核对数据，建立模型，提供复算脚本。</p></div>
-  <div><h2>科研绘图</h2><p>制作论文三线表和答辩用图。</p></div>
-  <div><h2>结果解读</h2><p>解释效应大小、置信区间与研究局限。</p></div>
-</section>
-<details class="service-details"><summary>统计设计　数据分析　科研绘图　结果解读</summary><section class="services" aria-label="统计服务">
-  <div><h2>统计设计</h2><p>确定研究终点、分组和分析方案。</p></div>
-  <div><h2>数据分析</h2><p>核对数据，建立模型，提供复算脚本。</p></div>
-  <div><h2>科研绘图</h2><p>制作论文三线表和答辩用图。</p></div>
-  <div><h2>结果解读</h2><p>解释效应大小、置信区间与研究局限。</p></div>
-</section>
-</details></div><section class="featured" id="works" aria-labelledby="works-title">
-  <header class="section-heading"><h2 id="works-title">精选研究案例</h2><a class="subtle-link" href="atlas.html#methods">全部方法案例 →</a></header>
-  <div class="showcases">
-    <a href="project.html">
-      <div class="case-art"><img src="intestinal-injury-grades.webp" width="1440" height="900" loading="lazy" alt="两组各 20 条记录的肠损伤分级点阵图"></div>
-      <small>病理分级 · 模拟研究</small><h3>肠损伤与肾功能有关吗？</h3>
-      <p>从病理记录出发，比较组间比例，复核不同纳入范围下的相关性。</p>
+  </section>
+  <section id="services" aria-labelledby="service-title">
+    <h2 id="service-title">一个人做了三次检查，该怎么算？</h2>
+    <p>比较两组的患病比例，我会按人数核对分母。想看指标随时间怎么变，三次读数就都要留着。我会和你一起定分析方案，最后把图表、结果说明和复算脚本交给你。</p>
+  </section>
+</div>
+<section class="featured" id="works" aria-labelledby="works-title">
+  <header class="section-heading">
+    <h2 id="works-title">研究案例</h2>
+    <a class="subtle-link" href="atlas.html#methods">全部方法案例 →</a>
+  </header>
+  <div class="case-picks" role="group" aria-label="选择研究案例">
+    <button type="button" aria-controls="kidney" aria-pressed="true">病理分级</button>
+    <button type="button" aria-controls="score" aria-pressed="false">诊断验证</button>
+    <button type="button" aria-controls="follow" aria-pressed="false">随访研究</button>
+  </div>
+  <div class="plates">
+    <a class="current" id="kidney" href="project.html#egfr">
+      <div class="plot-preview kidney"><img src="egfr-grade-demo.png?v=atlas9" width="1920" height="816" loading="lazy" alt="不同肠损伤分级的 eGFR 散点，未登记的记录单独列出"></div>
+      <small>肠损伤与肾功能 · 模拟数据</small>
+      <h3>分级没填，能算作无损伤吗？</h3>
+      <p>空白不代表无损伤。只看已分级的 40 条记录，秩相关系数是 −0.34。假设另 10 条都算作 0 级，系数就变成了 −0.19。</p>
+      <span class="subtle-link">对照三种分析结果 →</span>
     </a>
-    <a href="method-roc.html">
-      <div class="case-art roc-art"><img width="2280" height="1453" src="atlas-roc.png?v=roc10" loading="lazy" alt="内部验证队列的 ROC 曲线"></div>
-      <small>诊断验证 · 模拟研究</small><h3>换个队列，评分还准吗？</h3>
-      <p>比较两个队列的 ROC 曲线，用同一阈值核对漏判和误判人数。</p>
+    <a id="score" href="method-roc.html">
+      <div class="plot-preview score"><img width="2280" height="1453" src="atlas-roc.png?v=roc10" loading="lazy" alt="内部验证队列的 ROC 曲线，AUC 为 0.83"></div>
+      <small>ROC 曲线 · 模拟数据</small>
+      <h3>换个队列，评分还准吗？</h3>
+      <p>内部验证的 AUC 是 0.83，外部验证降到 0.76。沿用原来的阈值，外部队列的 120 名阳性者里，有 44 人被漏判。</p>
+      <span class="subtle-link">对比两个队列 →</span>
     </a>
-    <a href="method-survival.html">
-      <div class="case-art time-art"><img width="970" height="1760" src="atlas-survival-mobile.png?v=survival12" loading="lazy" alt="两组无事件生存曲线与置信带"></div>
-      <small>随访研究 · 模拟研究</small><h3>两年无事件生存率有多高？</h3>
-      <p>把生存曲线与在险人数对齐，比较第 6、12 和 24 个月的估计值。</p>
+    <a id="follow" href="method-survival.html">
+      <div class="plot-preview follow"><img width="970" height="1760" src="atlas-survival-mobile.png?v=survival12" loading="lazy" alt="两组无事件生存曲线及其置信带"></div>
+      <small>生存分析 · 模拟数据</small>
+      <h3>两年后，还有多少人在险？</h3>
+      <p>两组起初各有 70 人。到第 24 个月，A 组在险 15 人，B 组只剩 10 人。读曲线末端时，我会一起看在险人数和置信区间。</p>
+      <span class="subtle-link">查看曲线与在险人数 →</span>
     </a>
   </div>
 </section>
 <section class="timeline" id="timeline" aria-labelledby="timeline-title">
   <header>
     <h2 id="timeline-title">从初次沟通，<wbr>到盲审前定稿</h2>
-    <p>根据盲审日期安排交付，为导师审阅和修改留足时间。项目费用分三次支付。</p>
+    <p>我们从盲审日期往前推，约好初稿和终稿的交付时间，中间留出导师审阅和修改的时间。费用分三次支付。</p>
   </header>
   <ol class="milestones" role="list">
     <li>
@@ -155,7 +187,7 @@
 <section class="sample-feature" id="deliverables" aria-labelledby="sample-heading">
   <div>
     <h2 id="sample-heading">论文交付样例</h2>
-    <p>第 1 页用分级表比较两组肠损伤比例。第 2 页展示纳入不同记录后，肠损伤与肾功能的相关性如何变化。两页均使用模拟数据。</p>
+    <p>第一页列出了两组的肠损伤分级人数和比例。第二页比较了三种分析结果，看看那 10 条没填分级的记录对结论有多大影响。两页均使用模拟数据。</p>
     <div class="jump"><a class="primary-link" href="clinical-results-sample.pdf">阅读两页 PDF</a><a class="subtle-link" href="project.html#outputs">查看完整图表</a></div>
   </div>
   <div class="proofs">
@@ -164,7 +196,7 @@
   </div>
 </section>
 <section id="workflow" class="workflow" aria-labelledby="workflow-title">
-<header><h2 id="workflow-title">从研究问题到论文结论</h2><p>两台血压计能换着用吗？用 80 对模拟读数，看看每一步怎么做、能拿到什么。</p></header>
+<header><h2 id="workflow-title">两台血压计能换着用吗？</h2><p>即使两台仪器的平均读数很接近，同一个人测出来也可能差很多。下面用 80 对模拟读数，看看差在哪儿。</p></header>
 <ol class="workflow-steps">
 <li><h3>数据分析</h3><p>把同一人在两台仪器上的读数配成一对。每个点代表一对读数，偏离虚线越远，两台设备的读数相差越大。</p>
 <a href="workflow-pairs.png" aria-label="放大数据分析配图"><img src="workflow-pairs.png" width="1000" height="670" loading="lazy" alt="80 对模拟收缩压读数的散点图，虚线表示 A 与 B 读数相等。"></a>
@@ -177,8 +209,8 @@
 <div class="workflow-output"><strong>交付</strong>可用于论文的结果解读与研究局限说明</div></li>
 </ol>
 </section>
-<section class="conversation" id="contact" aria-label="首次咨询">  <div><h2>咨询研究方案</h2>
-    <p>目前仅通过介绍人联系。请填写并复制下方提纲，发给介绍人转交。收到后，我会和你确认分析范围和交付内容。</p>
+<section class="conversation" id="contact" aria-label="首次咨询">  <div><h2>聊聊你的课题</h2>
+    <p>目前只通过介绍人联系。你可以把最拿不准的问题写在提纲里，复制后请介绍人转给我。第一次沟通不用发原始数据。</p>
   </div><div>    <label for="brief">首次咨询提纲</label>
     <textarea id="brief" rows="6" aria-describedby="privacy" spellcheck="false" autocomplete="off">你好，请帮我把以下问题转给跃。
 研究问题：
@@ -193,15 +225,17 @@
 </main>
 <footer><span>医学统计摆渡者</span><a href="atlas.html">医学统计图谱</a><a href="#top">回到篇首 ↑</a></footer>
 <script>
-const serviceDetails = document.querySelector('.service-details');
-function showServices() {
-  if (matchMedia('(max-width:700px)').matches) serviceDetails.open = true;
-}
-document.querySelector('nav a[href="#services"]').addEventListener('click', showServices);
-if (location.hash === '#services') showServices();
-window.addEventListener('hashchange', () => {
-  if (location.hash === '#services') showServices();
+const picks = document.querySelectorAll('.case-picks button');
+picks.forEach(pick => {
+  pick.addEventListener('click', () => {
+    picks.forEach(button => {
+      const selected = button === pick;
+      button.setAttribute('aria-pressed', String(selected));
+      document.getElementById(button.getAttribute('aria-controls')).classList.toggle('current', selected);
+    });
+  });
 });
+document.querySelector('.featured').classList.add('enhanced');
 const brief = document.getElementById('brief');
 const copyStatus = document.getElementById('copy-status');
 brief.addEventListener('input', () => { copyStatus.textContent = ''; });
