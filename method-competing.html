@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>竞争风险分析 · 医学统计摆渡者</title><meta name="description" content="模拟随访 600 人，关注首次复发。有人在复发前死亡，也有人中途失访。这两种情形对复发概率的影响不同。">
+<link rel="stylesheet" href="case-study.css?v=profile24"><link rel="stylesheet" href="atlas.css?v=case26"></head>
+<body id="top"><header class="page-head"><a class="signature" href="./">医学统计摆渡者</a><nav aria-label="主导航"><a href="atlas.html#figure-competing">图谱</a><a href="atlas.html#methods">方法案例</a><a href="./#contact">咨询</a></nav></header>
+<main class="lesson"><a class="back-index" href="atlas.html#advanced">← 返回进阶方法</a>
+<header class="lesson-head"><p class="kicker">竞争风险与累积发生率（CIF） · 模拟数据</p><h1><span>估计三年复发率，</span><span>复发前死亡怎么处理？</span></h1><p class="standfirst">模拟随访 600 人，关注首次复发。有人在复发前死亡，也有人中途失访。这两种情形对复发概率的影响不同。</p></header>
+<figure class="lesson-figure"><a href="atlas-competing.png" aria-label="放大竞争风险分析组合图"><picture><source media="(max-width: 600px)" srcset="atlas-competing-mobile.png" width="1224" height="2064"><img src="atlas-competing.png" width="2448" height="1032" loading="lazy" alt="同一批模拟记录，用累积发生率估计三年复发概率为 37.3%，把死亡当作普通删失计算的 1 − KM 为 44.6%。"></picture></a><figcaption><span>首次复发的累积发生率与各时点的状态概率。</span><a href="atlas-competing.png">放大整图</a></figcaption></figure>
+<div class="lesson-text"><section><h2>怎样读图</h2><p>绿色实线表示考虑死亡这一竞争事件后的复发概率。橙色虚线把复发前死亡当作普通删失，再用 1 减去 Kaplan–Meier 估计值。图 b 按最先发生的事件分类，先复发后死亡的人仍归在“先复发”中。</p></section>
+<section><h2>分析方法</h2><p>从随访起点开始记录首次复发、复发前死亡或随访截止时间。失访和观察期结束记为删失，假设删失独立。用 Aalen–Johansen 方法估计累积发生率。每次发生复发时，用此前仍存活且未复发的估计概率，乘以当时复发人数占在险人数的比例，再累加到该时点。</p></section>
+<section class="lesson-result"><h2>结果怎么写</h2><p>在这组模拟数据中，36 个月内首次复发的累积发生率为 37.3%，复发前死亡为 26.4%，仍存活且未复发为 36.3%。将复发前死亡按普通删失处理得到的 1 − KM 为 44.6%，比首次复发的累积发生率高约 7.3 个百分点。</p></section>
+<p><a class="subtle-link" href="https://pubmed.ncbi.nlm.nih.gov/26858290/">Austin 等 · 竞争风险与生存分析 ↗</a></p></div></main>
+<footer><a href="./#contact">如何咨询</a><a href="atlas.html#methods">全部方法案例</a></footer></body></html>

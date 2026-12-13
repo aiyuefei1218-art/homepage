@@ -4,19 +4,44 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f6f6f2">
 <title>医学统计图谱 · 医学统计摆渡者</title>
-<meta name="description" content="浏览医学统计图表与九个模拟案例，了解每种方法如何读图、分析和报告结果。">
+<meta name="description" content="浏览医学统计图表与十二个模拟案例，了解每种方法如何读图、分析和报告结果。">
 <link rel="stylesheet" href="case-study.css?v=profile24"><link rel="stylesheet" href="atlas.css?v=case26">
+<style>
+.library-label {font:600 1.35rem/1.4 var(--serif);color:var(--sea);margin:28px 0 15px;scroll-margin-top:20px}
+.method-cards + .library-label {margin-top:46px}
+.reader-menu {gap:14px}
+.reader-plate h3 span {display:inline-block;max-width:100%}
+.reader-menu a {padding-block:6px}
+@media(max-width:700px){.page-head nav{gap:12px}.reader-menu{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.page-head nav{gap:8px;font-size:.8rem}.page-head .signature{font-size:1rem}}
+@media(max-width:375px){.page-head{flex-direction:column;gap:2px}.page-head nav{gap:22px}}
+</style>
 </head>
 <body id="top">
 <header class="page-head"><a class="signature" href="./">医学统计摆渡者</a>
-<nav aria-label="主导航"><a href="./">首页</a><a href="#methods">方法案例</a><a href="./#contact">咨询</a></nav></header>
+<nav aria-label="主导航"><a href="./">首页</a><a href="#methods">方法案例</a><a href="#advanced">进阶<span class="nav-long">方法</span></a><a href="./#contact">咨询</a></nav></header>
 <main class="full-atlas">
 <section class="gallery-section" id="figures" aria-labelledby="gallery-title">
 <header class="section-heading"><h1 id="gallery-title">医学统计图谱</h1><p>模拟数据 · 点击配图可放大</p></header>
 <div class="reader">
-<nav class="reader-menu" aria-label="按研究问题选图"><div><h3>诊断与测量</h3><a href="#figure-agreement">测量一致性</a><a href="#figure-roc">ROC 诊断验证</a></div><div><h3>关联与结局</h3><a href="#figure-spline">限制性立方样条</a><a href="#figure-forest">回归森林图</a><a href="#figure-survival">生存曲线</a></div><div><h3>分布与差异</h3><a href="#focus-density">联合密度图</a><a href="#focus-points">趋势散点图</a><a href="#focus-rain">分组云雨图</a><a href="#figure-paired">配对差值图</a></div></nav>
+<nav class="reader-menu" aria-label="按研究问题选图"><div><h3>进阶方法</h3><a href="#figure-iptw">倾向评分加权</a><a href="#figure-competing">竞争风险分析</a><a href="#figure-decision">模型校准与 DCA</a></div><div><h3>诊断与测量</h3><a href="#figure-agreement">测量一致性</a><a href="#figure-roc">ROC 诊断验证</a></div><div><h3>关联与结局</h3><a href="#figure-spline">限制性立方样条</a><a href="#figure-forest">回归森林图</a><a href="#figure-survival">生存曲线</a></div><div><h3>分布与差异</h3><a href="#focus-density">联合密度图</a><a href="#focus-points">趋势散点图</a><a href="#focus-rain">分组云雨图</a><a href="#figure-paired">配对差值图</a></div></nav>
 <label class="reader-picker" hidden>选择统计图<select></select></label>
-<div class="reader-page"><figure class="reader-plate" id="figure-agreement">
+<div class="reader-page"><figure class="reader-plate" id="figure-iptw">
+<figcaption><p class="reader-kind">倾向评分逆概率加权（IPTW） · 模拟数据</p><h3><span>加权之后，</span><span>两组的基线更接近了吗？</span></h3><p class="reader-summary">加权前后，最大绝对标准化差异由 0.563 降至 0.027，有效样本量约为 621。</p></figcaption>
+<a href="atlas-iptw.png" aria-label="放大倾向评分加权组合图"><picture><source media="(max-width: 600px)" srcset="atlas-iptw-mobile.png" width="1224" height="2064"><img src="atlas-iptw.png" width="2448" height="1032" loading="lazy" alt="加权前后，最大绝对标准化差异由 0.563 降至 0.027，有效样本量约为 621。"></picture></a>
+<div class="reader-links"><a href="method-iptw.html">阅读案例</a><a href="atlas-iptw.png">放大整图</a></div>
+</figure>
+<figure class="reader-plate" id="figure-competing">
+<figcaption><p class="reader-kind">竞争风险与累积发生率（CIF） · 模拟数据</p><h3><span>估计三年复发率，</span><span>复发前死亡怎么处理？</span></h3><p class="reader-summary">同一批模拟记录，用累积发生率估计三年复发概率为 37.3%，把死亡当作普通删失计算的 1 − KM 为 44.6%。</p></figcaption>
+<a href="atlas-competing.png" aria-label="放大竞争风险分析组合图"><picture><source media="(max-width: 600px)" srcset="atlas-competing-mobile.png" width="1224" height="2064"><img src="atlas-competing.png" width="2448" height="1032" loading="lazy" alt="同一批模拟记录，用累积发生率估计三年复发概率为 37.3%，把死亡当作普通删失计算的 1 − KM 为 44.6%。"></picture></a>
+<div class="reader-links"><a href="method-competing.html">阅读案例</a><a href="atlas-competing.png">放大整图</a></div>
+</figure>
+<figure class="reader-plate" id="figure-decision">
+<figcaption><p class="reader-kind">校准曲线与决策曲线分析（DCA） · 模拟数据</p><h3><span>按预测风险安排复查，</span><span>模型能带来多少净获益？</span></h3><p class="reader-summary">模拟验证集中平均预测风险为 23.7%，实际发生比例为 19.8%。以 20% 为演示阈值，按模型复查的净获益为 0.049。</p></figcaption>
+<a href="atlas-decision.png" aria-label="放大模型校准与 DCA组合图"><picture><source media="(max-width: 600px)" srcset="atlas-decision-mobile.png" width="1224" height="2064"><img src="atlas-decision.png" width="2448" height="1032" loading="lazy" alt="模拟验证集中平均预测风险为 23.7%，实际发生比例为 19.8%。以 20% 为演示阈值，按模型复查的净获益为 0.049。"></picture></a>
+<div class="reader-links"><a href="method-decision.html">阅读案例</a><a href="atlas-decision.png">放大整图</a></div>
+</figure>
+<figure class="reader-plate" id="figure-agreement">
 <figcaption><p class="reader-kind">Bland–Altman 一致性图</p><h3>两台血压计的读数能差多少？</h3><p class="reader-summary">每个点代表同一人用两台血压计测得的一对读数。A 平均比 B 高 2.2 mmHg，80 对读数中有 4 对落在一致性界限之外。</p></figcaption>
 <a href="atlas-agreement.png?v=reader14" aria-label="放大血压计一致性图"><picture><source media="(max-width: 600px)" srcset="atlas-agreement-mobile.png?v=reader14" width="1166" height="1034"><img src="atlas-agreement.png?v=reader14" width="2244" height="1056" loading="lazy" alt="80 对模拟收缩压读数。A 减 B 的平均差为 +2.2 mmHg，上下 95% 一致性界限分别为 +11.1 和 −6.6 mmHg，4 对读数落在界限外。"></picture></a>
 <div class="reader-links"><a href="method-agreement.html">阅读案例</a><a href="atlas-agreement.png?v=reader14">放大整图</a></div>
@@ -63,7 +88,20 @@
 </figure></div>
 </div></section>
 <section class="gallery-section method-library" id="methods" aria-labelledby="methods-title">
-<header class="section-heading"><h2 id="methods-title">统计方法案例</h2><p>9 个模拟研究 · 按研究问题选读</p></header>
+<header class="section-heading"><h2 id="methods-title">统计方法案例</h2><p>12 个模拟研究 · 按研究问题选读</p></header>
+<h3 id="advanced" class="library-label">进阶方法</h3>
+<div class="method-cards">
+<article class="method-card" id="method-iptw"><a href="method-iptw.html">
+<div class="method-thumb"><img width="2448" height="1032" loading="lazy" src="atlas-iptw.png" alt=""></div>
+<div class="method-copy"><span class="method-name">倾向评分逆概率加权（IPTW）</span><h3>加权之后，两组的基线更接近了吗？</h3><p>800 人分成两组，年龄和收缩压差异明显。先看两组评分重叠的范围，再逐项核对 7 个基线变量。</p></div></a></article>
+<article class="method-card" id="method-competing"><a href="method-competing.html">
+<div class="method-thumb"><img width="2448" height="1032" loading="lazy" src="atlas-competing.png" alt=""></div>
+<div class="method-copy"><span class="method-name">竞争风险与累积发生率（CIF）</span><h3>估计三年复发率，复发前死亡怎么处理？</h3><p>模拟随访 600 人，关注首次复发。有人在复发前死亡，也有人中途失访。这两种情形对复发概率的影响不同。</p></div></a></article>
+<article class="method-card" id="method-decision"><a href="method-decision.html">
+<div class="method-thumb"><img width="2448" height="1032" loading="lazy" src="atlas-decision.png" alt=""></div>
+<div class="method-copy"><span class="method-name">校准曲线与决策曲线分析（DCA）</span><h3>按预测风险安排复查，模型能带来多少净获益？</h3><p>在 1,200 人的模拟验证集中，先核对模型给出的风险和实际发生比例，再比较按模型复查、全部复查和均不复查三种策略。</p></div></a></article>
+</div>
+<h3 class="library-label">常用方法</h3>
 <div class="method-cards">
 <article class="method-card" id="method-spline"><a href="method-spline.html">
 <div class="method-thumb"><img width="2360" height="1310" loading="lazy" src="atlas-spline.png?v=cases11" alt=""></div>

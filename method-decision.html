@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>模型校准与 DCA · 医学统计摆渡者</title><meta name="description" content="在 1,200 人的模拟验证集中，先核对模型给出的风险和实际发生比例，再比较按模型复查、全部复查和均不复查三种策略。">
+<link rel="stylesheet" href="case-study.css?v=profile24"><link rel="stylesheet" href="atlas.css?v=case26"></head>
+<body id="top"><header class="page-head"><a class="signature" href="./">医学统计摆渡者</a><nav aria-label="主导航"><a href="atlas.html#figure-decision">图谱</a><a href="atlas.html#methods">方法案例</a><a href="./#contact">咨询</a></nav></header>
+<main class="lesson"><a class="back-index" href="atlas.html#advanced">← 返回进阶方法</a>
+<header class="lesson-head"><p class="kicker">校准曲线与决策曲线分析（DCA） · 模拟数据</p><h1><span>按预测风险安排复查，</span><span>模型能带来多少净获益？</span></h1><p class="standfirst">在 1,200 人的模拟验证集中，先核对模型给出的风险和实际发生比例，再比较按模型复查、全部复查和均不复查三种策略。</p></header>
+<figure class="lesson-figure"><a href="atlas-decision.png" aria-label="放大模型校准与 DCA组合图"><picture><source media="(max-width: 600px)" srcset="atlas-decision-mobile.png" width="1224" height="2064"><img src="atlas-decision.png" width="2448" height="1032" loading="lazy" alt="模拟验证集中平均预测风险为 23.7%，实际发生比例为 19.8%。以 20% 为演示阈值，按模型复查的净获益为 0.049。"></picture></a><figcaption><span>图 a 核对预测概率，图 b 比较不同复查阈值下的净获益。</span><a href="atlas-decision.png">放大整图</a></figcaption></figure>
+<div class="lesson-text"><section><h2>怎样读图</h2><p>图 a 中，每个点代表 120 人。最高风险组的平均预测风险为 55.3%，实际发生比例为 41.7%。图 b 中，绿色曲线高于另外两条线时，按模型复查的净获益较高。右端绿色曲线落到了零线下方，说明这种优势会随阈值改变。</p></section>
+<section><h2>分析方法</h2><p>本例使用结局完整的二分类验证数据。按预测风险从低到高等分为 10 组，以 Wilson 法计算各组实际发生比例的 95% 置信区间。在阈值 p 下，风险达到 p 即建议复查。净获益等于真阳性人数除以总人数，再减去假阳性人数占总人数的比例乘以 p/(1 − p)。</p></section>
+<section class="lesson-result"><h2>结果怎么写</h2><p>模拟验证集中，238 人出现目标结局（19.8%），平均预测风险为 23.7%。以 20% 为示例阈值，按模型复查的净获益为 0.049，全部复查为 −0.002，均不复查为 0。相对均不复查，折算为每 100 人约增加 4.9 个净真阳性。这里的阈值仅用于演示，不作为临床建议。</p></section>
+<p><a class="subtle-link" href="https://pubmed.ncbi.nlm.nih.gov/17099194/">Vickers 与 Elkin · 决策曲线分析 ↗</a></p></div></main>
+<footer><a href="./#contact">如何咨询</a><a href="atlas.html#methods">全部方法案例</a></footer></body></html>

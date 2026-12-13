@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>倾向评分加权 · 医学统计摆渡者</title><meta name="description" content="800 人分成两组，年龄和收缩压差异明显。先看两组评分重叠的范围，再逐项核对 7 个基线变量。">
+<link rel="stylesheet" href="case-study.css?v=profile24"><link rel="stylesheet" href="atlas.css?v=case26"></head>
+<body id="top"><header class="page-head"><a class="signature" href="./">医学统计摆渡者</a><nav aria-label="主导航"><a href="atlas.html#figure-iptw">图谱</a><a href="atlas.html#methods">方法案例</a><a href="./#contact">咨询</a></nav></header>
+<main class="lesson"><a class="back-index" href="atlas.html#advanced">← 返回进阶方法</a>
+<header class="lesson-head"><p class="kicker">倾向评分逆概率加权（IPTW） · 模拟数据</p><h1><span>加权之后，</span><span>两组的基线更接近了吗？</span></h1><p class="standfirst">800 人分成两组，年龄和收缩压差异明显。先看两组评分重叠的范围，再逐项核对 7 个基线变量。</p></header>
+<figure class="lesson-figure"><a href="atlas-iptw.png" aria-label="放大倾向评分加权组合图"><picture><source media="(max-width: 600px)" srcset="atlas-iptw-mobile.png" width="1224" height="2064"><img src="atlas-iptw.png" width="2448" height="1032" loading="lazy" alt="加权前后，最大绝对标准化差异由 0.563 降至 0.027，有效样本量约为 621。"></picture></a><figcaption><span>倾向评分分布与加权前后的平衡图（Love plot）。</span><a href="atlas-iptw.png">放大整图</a></figcaption></figure>
+<div class="lesson-text"><section><h2>怎样读图</h2><p>图 a 中，A 组的评分整体偏高，分布两端只有少数来自另一组的观测。图 b 每一行代表一个基线变量。比如年龄，橙色菱形在 0.563，绿色圆点移到了 0.027。虚线 0.10 是检查平衡的常用参考值。</p></section>
+<section><h2>分析方法</h2><p>用 7 个基线变量拟合 Logistic 回归，估计每人进入 A 组的概率 e。以总体平均处理效应为目标，A 组权重为 1/e，B 组为 1/(1 − e)。两次比较都用加权前的两组方差平均值的平方根作分母，计算绝对标准化差异。另用权重和的平方除以权重平方和，估计有效样本量。</p></section>
+<section class="lesson-result"><h2>结果怎么写</h2><p>模拟队列中，A 组 365 人，B 组 435 人。加权后，7 个变量中最大的绝对标准化差异由 0.563 降至 0.027，有效样本量约为 621。最大权重为 10.13。已测变量的均值或比例更接近，仍可能存在未测量的混杂。</p></section>
+<p><a class="subtle-link" href="https://pubmed.ncbi.nlm.nih.gov/26238958/">Austin 与 Stuart · 加权后的平衡诊断 ↗</a></p></div></main>
+<footer><a href="./#contact">如何咨询</a><a href="atlas.html#methods">全部方法案例</a></footer></body></html>
