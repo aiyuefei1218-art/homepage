@@ -407,10 +407,10 @@ button:focus-visible, select:focus-visible { outline:2px solid var(--sea); outli
   border-radius:50%; border:1px solid #8bb3ab; background:#f0f7f4;
   color:var(--sea);
 }
-.milestones svg { width:52%; height:52%; fill:none; stroke:currentColor; stroke-width:1.65; stroke-linecap:round; stroke-linejoin:round }
+.milestones > li > span > svg { width:52%; height:52%; fill:none; stroke:currentColor; stroke-width:1.65; stroke-linecap:round; stroke-linejoin:round }
 .milestones h3 { margin:16px 0 0; font:600 clamp(1.2rem,1.7vw,1.5rem)/1.4 var(--serif) }
-.milestones p { font-size:.97rem }
-.milestones > li:last-child span { background:var(--sea); border-color:var(--sea); color:white }
+.milestones p { font-size:.94rem; margin-top:6px; line-height:1.6 }
+.milestones > li:last-child > span { background:var(--sea); border-color:var(--sea); color:white }
 .milestones > li:last-child h3 { color:var(--sea) }
 .milestones .payment {
   display:flex; align-items:baseline; justify-content:space-between; gap:8px;
@@ -444,10 +444,17 @@ button:focus-visible, select:focus-visible { outline:2px solid var(--sea); outli
 }
 
 .stage-files { list-style:none; padding:12px 0 0; margin:0 0 16px; border-top:1px solid var(--rule); width:100%; align-self:start }
-.stage-files > li { display:flex; align-items:baseline; justify-content:space-between; gap:6px; font-size:clamp(.845rem,1.07vw,.94rem); line-height:1.5; color:var(--ink) }
+.stage-files > li { display:flex; align-items:center; justify-content:space-between; gap:6px; font-size:clamp(.845rem,1.07vw,.94rem); line-height:1.5; color:var(--ink) }
 .stage-files > li + li { margin-top:8px }
 .stage-files b { font-weight:500; text-wrap:pretty }
-.stage-files small { color:var(--muted); font-size:.75rem; white-space:nowrap; font-family:Arial,sans-serif }
+.format-symbols { position:absolute; overflow:hidden; pointer-events:none }
+.stage-files small { display:inline-flex; align-items:center; flex:none; gap:4px; position:relative; cursor:help }
+.stage-files svg { display:block; width:22px; height:22px }
+.stage-files small:is(:hover,:active)::after {
+  content:attr(aria-label); position:absolute; z-index:2; right:0; bottom:calc(100% + 4px);
+  width:max-content; pointer-events:none; padding:5px 9px; border-radius:5px;
+  background:var(--ink); color:white; font:400 .78rem/1.4 "PingFang SC",sans-serif;
+}
 .milestones .payment { line-height:1.55 }
 @media(min-width:1081px) {
   .milestones > li { display:grid; grid-template-rows:subgrid; grid-row:span 5; row-gap:0; align-items:start }

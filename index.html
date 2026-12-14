@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#f6f6f2">
 <title>医学统计摆渡者 · 医学论文统计支持</title>
 <meta name="description" content="面向医学生与临床研究者的论文统计支持。了解数据分析、统计推断和结果解读的工作流程，查看模拟分析图表与项目交付示例。">
-<link rel="stylesheet" href="case-study.css?v=profile24"><link rel="stylesheet" href="atlas.css?v=handoff31">
+<link rel="stylesheet" href="case-study.css?v=profile24"><link rel="stylesheet" href="atlas.css?v=delivery32">
 <script>
   // Keep previously shared figure and method links working.
   const atlasSections = ['figures', 'gallery-title', 'figure-agreement', 'figure-roc', 'figure-spline', 'figure-forest', 'figure-survival', 'focus-density', 'focus-points', 'focus-rain', 'figure-paired', 'methods', 'methods-title', 'method-spline', 'method-roc', 'method-agreement', 'groups', 'paired', 'proportions', 'association', 'regression', 'survival'];
@@ -52,6 +52,41 @@
 @media(max-width:360px){.profile-head{gap:8px 10px}.profile-facts{column-gap:6px}.profile-head img{width:62px}.profile-facts dt{gap:3px}}
 </style></head>
 <body id="top">
+<svg class="format-symbols" width="0" height="0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <symbol id="fmt-word" viewBox="0 0 24 24">
+      <rect x="6" y="2" width="16" height="20" rx="2" fill="#d9e8fb"/>
+      <path d="M9 6h10M9 10h10M9 14h10M9 18h8" stroke="#4780c6" stroke-width="1.45"/>
+      <rect x="1" y="5" width="14" height="14" rx="2" fill="#2765b3"/>
+      <path d="m3.7 8.7 1.9 6.7L8 9.1l2.35 6.3 1.95-6.7" fill="none" stroke="#fff" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="fmt-sheet" viewBox="0 0 24 24">
+      <rect x="6" y="2" width="16" height="20" rx="2" fill="#cfeee0"/>
+      <path d="M9 6h13M9 10h13M9 14h13M9 18h13M18 2v20" stroke="#449b77" stroke-width="1.3"/>
+      <rect x="1" y="5" width="14" height="14" rx="2" fill="#167451"/>
+      <path d="m5.2 8.7 5.6 6.6m0-6.6-5.6 6.6" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="fmt-pdf" viewBox="0 0 24 24">
+      <path d="M5 2h10l6 6v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z" fill="#c64a48"/>
+      <path d="M15 2v4a2 2 0 0 0 2 2h4" fill="#ffd7ce"/>
+      <path d="M10.6 6.2C8.8 7.1 13.2 16.8 17 16c2.7-1.5-3.8-3.9-9.5.3-3.1 2.4-.3 4.7 2.1-.2 1-2 4.2-11.4 1-9.9Z" fill="none" stroke="#fff" stroke-width="1.4"/>
+    </symbol>
+    <symbol id="fmt-image" viewBox="0 0 24 24">
+      <rect x="2" y="3" width="20" height="18" rx="3" fill="#7663aa"/>
+      <circle cx="8" cy="9" r="2.2" fill="#fff"/>
+      <path d="m4 18 5-5 3 2.8 4.4-6.2L20 14v4Z" fill="#fff"/>
+    </symbol>
+    <symbol id="fmt-script" viewBox="0 0 24 24">
+      <rect x="2" y="3" width="20" height="18" rx="3" fill="#186c81"/>
+      <path d="m8 9-3 3 3 3m8-6 3 3-3 3m-2.7-8.2-2.6 10.4" stroke="#fff" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </symbol>
+    <symbol id="fmt-text" viewBox="0 0 24 24">
+      <path d="M5 2h10l6 6v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z" fill="#5c7485"/>
+      <path d="M15 2v4a2 2 0 0 0 2 2h4" fill="#dce8ed"/>
+      <path d="M7 8h4m-4 4h10M7 16h8" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
 <header class="page-head"><a class="signature" href="#top">医学统计摆渡者</a>
 <nav aria-label="主导航">
   <a href="#profile">关于<span class="nav-long">我</span></a> <a href="#services">服务</a> <a href="#works">案例</a> <a href="#timeline" aria-label="交付时间线">交付<span class="nav-long">时间线</span></a> <a href="atlas.html"><span class="nav-long">统计</span>图谱</a> <a href="#contact">咨询</a>
@@ -118,84 +153,83 @@
 <section class="timeline" id="timeline" aria-labelledby="timeline-title">
   <header>
     <h2 id="timeline-title">从初次沟通，<wbr>到盲审前定稿</h2>
-    <p>按盲审日期倒排进度，给导师审阅和修改留出时间。下方列出每一步交付的文件与三次付款时间。</p>
+    <p>按盲审日期安排交付，费用分三次支付。</p>
   </header>
   <ol class="milestones" role="list">
     <li>
       <span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-8l-5 3v-3.2A3 3 0 0 1 3 15V7a3 3 0 0 1 3-3Z M7.5 9h9m-9 4h5"/></svg></span>
       <h3>需求沟通</h3>
-      <p>说明研究问题和盲审日期，把<a class="subtle-link" href="#materials">材料</a>打包成一个 ZIP。我核对后报价。</p>
+      <p>提交<a class="subtle-link" href="#materials">材料</a>和盲审日期</p>
       <ul class="stage-files" aria-label="需求沟通交付文件">
-        <li><b>需求确认书</b><small>Word</small></li>
-        <li><b>排期与报价单</b><small>PDF</small></li>
+        <li><b>需求确认书</b><small role="img" aria-label="Word 文档"><svg width="22" height="22" aria-hidden="true"><use href="#fmt-word"/></svg></small></li>
+        <li><b>排期与报价单</b><small role="img" aria-label="PDF 文档"><svg width="22" height="22" aria-hidden="true"><use href="#fmt-pdf"/></svg></small></li>
       </ul>
     </li>
     <li>
       <span aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1.5"/><path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2M8 11h8m-8 5h6"/></svg></span>
       <h3>方案确认</h3>
-      <p>一起核对纳排标准、分组和指标，确定用什么方法、出哪些图表。</p>
+      <p>确定分组、指标和方法</p>
       <ul class="stage-files" aria-label="方案确认交付文件">
-        <li><b>统计分析方案</b><small>Word</small></li>
-        <li><b>变量与分组说明</b><small>Excel</small></li>
-        <li><b>图表清单</b><small>Excel</small></li>
+        <li><b>统计分析方案</b><small role="img" aria-label="Word 文档"><svg width="22" height="22" aria-hidden="true"><use href="#fmt-word"/></svg></small></li>
+        <li><b>变量与分组说明</b><small role="img" aria-label="Excel 表格"><svg width="22" height="22" aria-hidden="true"><use href="#fmt-sheet"/></svg></small></li>
+        <li><b>图表清单</b><small role="img" aria-label="Excel 表格"><svg width="22" height="22" aria-hidden="true"><use href="#fmt-sheet"/></svg></small></li>
       </ul>
       <div class="payment">方案确认后 · 首款 <strong>30%</strong></div>
     </li>
     <li>
       <span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 2.5h9l5 5V21.5H5ZM14 3v5h5M9 17v-3m3 3v-6m3 6v-4"/></svg></span>
       <h3>初稿交付</h3>
-      <p>我核查重复记录和缺失值，完成分析。你和导师对照图表审阅初稿。</p>
-      <ul class="stage-files" aria-label="初稿交付交付文件">
-        <li><b>数据核对记录</b><small>Excel</small></li>
-        <li><b>方法与结果初稿</b><small>Word</small></li>
-        <li><b>结果表与配图</b><small>Excel / PNG</small></li>
+      <p>核对数据，完成分析</p>
+      <ul class="stage-files" aria-label="初稿交付文件">
+        <li><b>数据核对记录</b><small role="img" aria-label="Excel 表格"><svg width="22" height="22" aria-hidden="true"><use href="#fmt-sheet"/></svg></small></li>
+        <li><b>方法与结果初稿</b><small role="img" aria-label="Word 文档"><svg width="22" height="22" aria-hidden="true"><use href="#fmt-word"/></svg></small></li>
+        <li><b>结果表与配图</b><small role="img" aria-label="Excel 表格、PNG 图片"><svg width="22" height="22" aria-hidden="true"><use href="#fmt-sheet"/></svg><svg width="22" height="22" aria-hidden="true"><use href="#fmt-image"/></svg></small></li>
       </ul>
       <div class="payment">初稿交付后 · 第二笔 <strong>40%</strong></div>
     </li>
     <li>
       <span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m4 16 12.5-12.5a2.8 2.8 0 0 1 4 4L8 20l-5 1zM14 6l4 4m-5 11h8"/></svg></span>
       <h3>反馈修订</h3>
-      <p>你汇总导师意见。我保留修订标记，逐条说明修改位置和重算结果。</p>
+      <p>逐条回应导师意见</p>
       <ul class="stage-files" aria-label="反馈修订交付文件">
-        <li><b>修订稿</b><small>Word</small></li>
-        <li><b>导师意见回复表</b><small>Excel</small></li>
-        <li><b>修订涉及的图表</b><small>Excel / PNG</small></li>
+        <li><b>修订稿</b><small role="img" aria-label="Word 文档"><svg width="22" height="22" aria-hidden="true"><use href="#fmt-word"/></svg></small></li>
+        <li><b>导师意见回复表</b><small role="img" aria-label="Excel 表格"><svg width="22" height="22" aria-hidden="true"><use href="#fmt-sheet"/></svg></small></li>
+        <li><b>修订涉及的图表</b><small role="img" aria-label="Excel 表格、PNG 图片"><svg width="22" height="22" aria-hidden="true"><use href="#fmt-sheet"/></svg><svg width="22" height="22" aria-hidden="true"><use href="#fmt-image"/></svg></small></li>
       </ul>
     </li>
     <li>
       <span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" stroke-width="2.4"/></svg></span>
       <h3>盲审前定稿</h3>
-      <p>我核对正文与图表，清除修订标记，收齐尾款后交付定稿 ZIP 包。</p>
+      <p>复核图表，打包交付</p>
       <ul class="stage-files" aria-label="盲审前定稿交付文件">
-        <li><b>方法与结果终稿</b><small>Word / PDF</small></li>
-        <li><b>定稿图表</b><small>Excel / PNG</small></li>
-        <li><b>复算脚本与说明</b><small>PY / TXT</small></li>
+        <li><b>方法与结果终稿</b><small role="img" aria-label="Word 文档、PDF 文档"><svg width="22" height="22" aria-hidden="true"><use href="#fmt-word"/></svg><svg width="22" height="22" aria-hidden="true"><use href="#fmt-pdf"/></svg></small></li>
+        <li><b>定稿图表</b><small role="img" aria-label="Excel 表格、PNG 图片"><svg width="22" height="22" aria-hidden="true"><use href="#fmt-sheet"/></svg><svg width="22" height="22" aria-hidden="true"><use href="#fmt-image"/></svg></small></li>
+        <li><b>复算脚本与说明</b><small role="img" aria-label="Python 脚本、TXT 说明"><svg width="22" height="22" aria-hidden="true"><use href="#fmt-script"/></svg><svg width="22" height="22" aria-hidden="true"><use href="#fmt-text"/></svg></small></li>
       </ul>
       <div class="payment">终稿交付前 · 尾款 <strong>30%</strong></div>
     </li>
   </ol>
   <details id="materials">
-    <summary>初次沟通需要准备哪些材料？<small>现有文件合成一个 ZIP 压缩包</small></summary>
+    <summary>首次沟通材料清单<small>请打包为一个 ZIP 文件</small></summary>
     <dl class="materials-list">
       <div><dt>研究方案</dt><dd>开题报告、开题或进展汇报 PPT</dd></div>
       <div><dt>研究数据</dt><dd>最新版脱敏 Excel、变量含义及单位说明</dd></div>
       <div><dt>分组与评分</dt><dd>纳排标准、分组手稿、量表及评分规则</dd></div>
       <div><dt>写作参考</dt><dd>已有初稿、学校模板、导师意见及参考论文</dd></div>
     </dl>
-    <p class="materials-note">只需准备已有材料。数据先脱敏，同一份表格有多个版本时，标明以哪一版为准。</p>
+    <p class="materials-note">只需提供已有材料。数据先脱敏，表格保留最新版。</p>
   </details>
   <div class="timeline-foot"><a class="subtle-link" href="#deliverables">查看论文交付样例</a><a class="primary-link" href="#contact">如何咨询</a></div>
 </section>
 <section class="sample-feature" id="deliverables" aria-labelledby="sample-heading">
   <div>
     <h2 id="sample-heading">论文交付样例</h2>
-    <p>选取两页有代表性的图表，展示分项评分、三线表和组间比较。</p>
-    <p>只展示脱敏后的两页，已隐去研究来源、分组名称和具体数值。</p>
-    <div class="jump"><a class="primary-link" href="delivery-sample.pdf">查看两页脱敏 PDF</a></div>
+    <p>为保护客户隐私，所有样例均已脱敏处理。</p>
+    <div class="jump"><a class="primary-link" href="delivery-sample.pdf?v=10">查看 10 页 PDF</a></div>
   </div>
   <div class="proofs">
-    <a href="delivery-sample.pdf#page=1"><img src="delivery-sample-1.png" loading="lazy" width="951" height="1344" alt="查看脱敏 PDF 第 1 页，评分热力图与三线表"><span>第 1 页　评分热力图与三线表</span></a>
-    <a href="delivery-sample.pdf#page=2"><img src="delivery-sample-2.png" loading="lazy" width="951" height="1344" alt="查看脱敏 PDF 第 2 页，组间差值与置信区间"><span>第 2 页　组间差值与置信区间</span></a>
+    <a href="delivery-sample.pdf?v=10#page=1"><img src="delivery-sample-1.png?v=10" loading="lazy" width="951" height="1344" alt="查看脱敏 PDF 第 1 页，评分热力图与三线表"><span>第 1 页　评分热力图与三线表</span></a>
+    <a href="delivery-sample.pdf?v=10#page=2"><img src="delivery-sample-2.png?v=10" loading="lazy" width="951" height="1344" alt="查看脱敏 PDF 第 2 页，组间差值与置信区间"><span>第 2 页　组间差值与置信区间</span></a>
   </div>
 </section>
 <section id="workflow" class="workflow" aria-labelledby="workflow-title">
